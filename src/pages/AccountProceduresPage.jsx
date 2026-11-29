@@ -14,8 +14,9 @@ import DepthBlock from '../components/ui/DepthBlock';
 import MasterySignOff from '../components/ui/MasterySignOff';
 
 export default function AccountProceduresPage() {
-  const { selectedAccountId, setSelectedAccountId, navigate } = useApp();
+  const { selectedAccountId, setSelectedAccountId, navigate, isDeep } = useApp();
   const [catFilter, setCatFilter] = useState('Semua');
+  const [detailTab, setDetailTab] = useState('steps');
 
   const filteredAccounts =
     catFilter === 'Semua'
@@ -160,137 +161,155 @@ export default function AccountProceduresPage() {
               </div>
             </div>
 
-            {/* QUICK FIELD MODE STEPS (Always Visible) */}
-            <div style={{ marginBottom: 18 }}>
-              <div style={{ fontSize: 12.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--accent-emerald-text)', marginBottom: 10 }}>
-                ⚡ Mode Ringkas (Field Mode) — Langkah Eksekusi Cepat di Meja Klien
-              </div>
-              <div style={{ display: 'grid', gap: 8 }}>
-                {account.quickSteps.map((step, idx) => (
-                  <div
-                    key={idx}
-                    style={{
-                      display: 'flex',
-                      gap: 10,
-                      padding: '10px 13px',
-                      borderRadius: 'var(--radius-sm)',
-                      background: 'var(--bg-surface)',
-                      border: '1px solid var(--border-subtle)',
-                      fontSize: 13.5,
-                      lineHeight: 1.6,
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontWeight: 800,
-                        fontSize: 12,
-                        width: 22,
-                        height: 22,
-                        borderRadius: '50%',
-                        background: 'var(--accent-emerald-soft)',
-                        color: 'var(--accent-emerald-text)',
-                        display: 'grid',
-                        placeItems: 'center',
-                        flexShrink: 0,
-                        marginTop: 1,
-                      }}
-                    >
-                      {idx + 1}
-                    </span>
-                    <span>{step}</span>
-                  </div>
-                ))}
-              </div>
+            {/* Clean 3-Tab Switcher inside Account Card so it NEVER feels like a dense wall of text */}
+            <div className="chapter-tabs" style={{ marginBottom: 18, borderBottom: '1px solid var(--border-subtle)' }}>
+              <button
+                type="button"
+                className={`chapter-tab ${detailTab === 'steps' ? 'active' : ''}`}
+                onClick={() => setDetailTab('steps')}
+              >
+                1. Langkah Kerja ({isDeep ? 'Ringkas + Detail' : 'Ringkas'})
+              </button>
+              <button
+                type="button"
+                className={`chapter-tab ${detailTab === 'risks' ? 'active' : ''}`}
+                onClick={() => setDetailTab('risks')}
+              >
+                2. Fraud & Review Notes ({account.redFlags.length + account.reviewNotes.length})
+              </button>
+              <button
+                type="button"
+                className={`chapter-tab ${detailTab === 'aje' ? 'active' : ''}`}
+                onClick={() => setDetailTab('aje')}
+              >
+                3. Contoh Jurnal AJE ({account.ajeExamples?.length || 0})
+              </button>
             </div>
 
-            {/* DEEP MODE: PROCEDURES + RED FLAGS + REVIEW NOTES + AJEs */}
-            <DepthBlock label={`Mode Mendalam (CPA & Signing Partner Deep Dive — Prosedur A–${account.deepProcedures[account.deepProcedures.length - 1]?.code || 'F'}, Fraud Radar, Review Notes & AJE)`}>
-              <div style={{ display: 'grid', gap: 16 }}>
-                {/* A-F Procedures */}
+            {detailTab === 'steps' && (
+              <div style={{ display: 'grid', gap: 18 }}>
                 <div>
-                  <div style={{ fontSize: 12.5, fontWeight: 800, color: 'var(--accent-cobalt)', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <BookOpen size={15} /> Prosedur Substantif Mendalam (Langkah A–{account.deepProcedures[account.deepProcedures.length - 1]?.code || 'F'})
+                  <div style={{ fontSize: 13.5, fontWeight: 800, color: 'var(--accent-emerald-text)', marginBottom: 10 }}>
+                    ⚡ 5 Langkah Inti di Lapangan (Baca Ini Dulu!)
                   </div>
                   <div style={{ display: 'grid', gap: 10 }}>
-                    {account.deepProcedures.map((proc) => (
+                    {account.quickSteps.map((step, idx) => (
                       <div
-                        key={proc.code}
+                        key={idx}
                         style={{
-                          padding: '12px 14px',
+                          display: 'flex',
+                          gap: 12,
+                          padding: '13px 16px',
                           borderRadius: 'var(--radius-sm)',
-                          background: 'var(--bg-elevated)',
+                          background: 'var(--bg-surface)',
                           border: '1px solid var(--border-subtle)',
+                          fontSize: 14.5,
+                          lineHeight: 1.72,
                         }}
                       >
-                        <div style={{ fontWeight: 800, fontSize: 14, marginBottom: 5, display: 'flex', alignItems: 'center', gap: 8 }}>
-                          <span className="badge badge-cobalt" style={{ fontFamily: 'var(--font-mono)' }}>{proc.code}</span>
-                          {proc.title}
-                        </div>
-                        <p style={{ fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.65 }}>
-                          {proc.detail}
-                        </p>
+                        <span
+                          style={{
+                            fontFamily: 'var(--font-mono)',
+                            fontWeight: 800,
+                            fontSize: 12,
+                            width: 24,
+                            height: 24,
+                            borderRadius: '50%',
+                            background: 'var(--accent-emerald-soft)',
+                            color: 'var(--accent-emerald-text)',
+                            display: 'grid',
+                            placeItems: 'center',
+                            flexShrink: 0,
+                            marginTop: 2,
+                          }}
+                        >
+                          {idx + 1}
+                        </span>
+                        <span>{step}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                {/* Partner Red Flags & Classic Review Notes */}
-                <div className="grid-2" style={{ gap: 14 }}>
-                  <div className="callout callout-crimson">
-                    <div style={{ fontWeight: 800, fontSize: 13.5, display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-                      <ShieldAlert size={16} /> Fraud Radar & Partner Red Flags
-                    </div>
-                    <ul style={{ paddingLeft: 18, margin: 0, display: 'grid', gap: 6, fontSize: 12.5, lineHeight: 1.55 }}>
-                      {account.redFlags.map((rf, i) => (
-                        <li key={i}>{rf}</li>
-                      ))}
-                    </ul>
+                <DepthBlock label={`Detail Mendalam Prosedur A–${account.deepProcedures[account.deepProcedures.length - 1]?.code || 'F'} (Mode CPA)`}>
+                  <div style={{ display: 'grid', gap: 12 }}>
+                    {account.deepProcedures.map((proc) => (
+                      <div
+                        key={proc.code}
+                        style={{
+                          padding: '15px 17px',
+                          borderRadius: 'var(--radius-sm)',
+                          background: 'var(--bg-elevated)',
+                          border: '1px solid var(--border-subtle)',
+                        }}
+                      >
+                        <div style={{ fontWeight: 800, fontSize: 15, marginBottom: 6, display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <span className="badge badge-cobalt" style={{ fontFamily: 'var(--font-mono)' }}>{proc.code}</span>
+                          {proc.title}
+                        </div>
+                        <p style={{ fontSize: 14.2, color: 'var(--text-secondary)', lineHeight: 1.74 }}>
+                          {proc.detail}
+                        </p>
+                      </div>
+                    ))}
                   </div>
+                </DepthBlock>
+              </div>
+            )}
 
-                  <div className="callout callout-gold">
-                    <div style={{ fontWeight: 800, fontSize: 13.5, display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-                      <MessageSquareWarning size={16} /> Review Notes Klasik Junior (Hindari!)
-                    </div>
-                    <ul style={{ paddingLeft: 18, margin: 0, display: 'grid', gap: 6, fontSize: 12.5, lineHeight: 1.55 }}>
-                      {account.reviewNotes.map((rn, i) => (
-                        <li key={i}>{rn}</li>
-                      ))}
-                    </ul>
+            {detailTab === 'risks' && (
+              <div style={{ display: 'grid', gap: 16 }}>
+                <div className="callout callout-crimson">
+                  <div style={{ fontWeight: 800, fontSize: 14.5, display: 'flex', alignItems: 'center', gap: 7, marginBottom: 10 }}>
+                    <ShieldAlert size={17} /> Fraud Radar & Red Flags (Waspadai Ini di Klien!)
                   </div>
+                  <ul style={{ paddingLeft: 20, margin: 0, display: 'grid', gap: 8, fontSize: 14, lineHeight: 1.7 }}>
+                    {account.redFlags.map((rf, i) => (
+                      <li key={i}>{rf}</li>
+                    ))}
+                  </ul>
                 </div>
 
-                {/* Concrete AJE Examples */}
-                {account.ajeExamples && account.ajeExamples.length > 0 && (
-                  <div>
-                    <div style={{ fontSize: 12.5, fontWeight: 800, color: 'var(--text-primary)', marginBottom: 8 }}>
-                      Contoh Jurnal Penyesuaian (AJE / RJE — Masuk ke D15.B):
-                    </div>
-                    <div style={{ display: 'grid', gap: 10 }}>
-                      {account.ajeExamples.map((aje, idx) => (
-                        <div key={idx} className="journal-box">
-                          <div style={{ fontSize: 11.5, fontWeight: 800, color: 'var(--accent-cobalt)', marginBottom: 6 }}>
-                            {aje.title}
-                          </div>
-                          {aje.lines.map((ln, i) => (
-                            <div
-                              key={i}
-                              className="journal-line"
-                              style={{ paddingLeft: ln.side === 'Cr' ? 18 : 0 }}
-                            >
-                              <span className={ln.side === 'Dr' ? 'journal-dr' : 'journal-cr'}>
-                                {ln.side}. {ln.account}
-                              </span>
-                              <span className="num">Rp{ln.amount}</span>
-                            </div>
-                          ))}
+                <div className="callout callout-gold">
+                  <div style={{ fontWeight: 800, fontSize: 14.5, display: 'flex', alignItems: 'center', gap: 7, marginBottom: 10 }}>
+                    <MessageSquareWarning size={17} /> Kesalahan / Review Notes Klasik Junior (Hindari!)
+                  </div>
+                  <ul style={{ paddingLeft: 20, margin: 0, display: 'grid', gap: 8, fontSize: 14, lineHeight: 1.7 }}>
+                    {account.reviewNotes.map((rn, i) => (
+                      <li key={i}>{rn}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
+
+            {detailTab === 'aje' && (
+              <div style={{ display: 'grid', gap: 12 }}>
+                {account.ajeExamples && account.ajeExamples.length > 0 ? (
+                  account.ajeExamples.map((aje, idx) => (
+                    <div key={idx} className="journal-box" style={{ padding: '16px 18px' }}>
+                      <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--accent-cobalt)', marginBottom: 8 }}>
+                        {aje.title}
+                      </div>
+                      {aje.lines.map((ln, i) => (
+                        <div
+                          key={i}
+                          className="journal-line"
+                          style={{ paddingLeft: ln.side === 'Cr' ? 20 : 0, fontSize: 13.5 }}
+                        >
+                          <span className={ln.side === 'Dr' ? 'journal-dr' : 'journal-cr'}>
+                            {ln.side}. {ln.account}
+                          </span>
+                          <span className="num">Rp{ln.amount}</span>
                         </div>
                       ))}
                     </div>
-                  </div>
+                  ))
+                ) : (
+                  <p style={{ color: 'var(--text-muted)' }}>Tidak ada contoh AJE khusus pada akun ini.</p>
                 )}
               </div>
-            </DepthBlock>
+            )}
           </div>
         </div>
       </div>

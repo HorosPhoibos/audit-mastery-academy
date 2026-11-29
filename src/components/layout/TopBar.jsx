@@ -3,20 +3,12 @@ import { Menu, Search, Zap, GraduationCap, Sun, Moon, CheckCircle2 } from 'lucid
 import { useApp } from '../../context/AppContext';
 
 const PAGE_LABELS = {
-  dashboard: 'Command Hub',
-  beginner: 'Mulai dari Nol · Kasus Nyata & Animasi Live',
-  lifecycle: 'Siklus Audit (A–F)',
-  syllabus: 'Silabus Top-10 Universitas & CPA',
-  accounts: 'Prosedur Audit per Akun (18 Area)',
-  industries: 'Panduan Audit 12 Industri Utama',
-  'other-services': 'Jasa Lain KAP (AUP, FDD, KPPK), Benchmark Big 4 & OCI',
-  workpapers: 'KAP Workpaper Vault',
-  'ta-guide': 'Technical Assistant Survival Guide',
-  labs: 'Interactive Audit Labs (5 Simulator)',
-  forensics: 'Forensik, Financial Shenanigans & Crucial Conversations',
-  standards: 'Indeks SA (IAPI) & SAK Online (IAI)',
-  'cpa-drills': 'CPA Drills & 3D Flashcards',
-  glossary: 'Glosarium Audit & Sumber Belajar',
+  dashboard: 'Beranda · Peta Belajar',
+  ch1: 'Bab 1 · Dasar Audit & Kasus Nyata',
+  ch2: 'Bab 2 · Prosedur 18 Akun & KKP',
+  ch3: 'Bab 3 · 12 Industri & Jasa Lain KAP',
+  ch4: 'Bab 4 · Lab Animasi & Forensik',
+  ch5: 'Bab 5 · Siap CPA, Standar & Glosarium',
 };
 
 export default function TopBar() {

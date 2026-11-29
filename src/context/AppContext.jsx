@@ -40,6 +40,7 @@ export function AppProvider({ children }) {
   // 'quick' (Ringkas / Field Mode) or 'deep' (Mendalam / CPA Deep Dive)
   const [depth, setDepth] = useState(() => readStorage(STORAGE_KEYS.depth, 'quick'));
   const [activePage, setActivePage] = useState('dashboard');
+  const [chapterSubTab, setChapterSubTab] = useState({});
   const [selectedAccountId, setSelectedAccountId] = useState('kas-bank');
   const [selectedWorkpaperId, setSelectedWorkpaperId] = useState('D1.Q');
   const [selectedGlossaryId, setSelectedGlossaryId] = useState(null);
@@ -119,9 +120,37 @@ export function AppProvider({ children }) {
     }));
   }, []);
 
-  const navigate = useCallback((page, options = {}) => {
+  // Map legacy page IDs smoothly into the 5-Chapter Guided Journey
+  const resolveRoute = (rawPage, options = {}) => {
+    const legacyMap = {
+      beginner: { page: 'ch1', tab: 'story' },
+      lifecycle: { page: 'ch1', tab: 'lifecycle' },
+      'ta-guide': { page: 'ch1', tab: 'survival' },
+      accounts: { page: 'ch2', tab: 'accounts' },
+      workpapers: { page: 'ch2', tab: 'workpapers' },
+      industries: { page: 'ch3', tab: 'industries' },
+      'other-services': { page: 'ch3', tab: 'services' },
+      labs: { page: 'ch4', tab: 'labs' },
+      forensics: { page: 'ch4', tab: 'forensics' },
+      'cpa-drills': { page: 'ch5', tab: 'drills' },
+      standards: { page: 'ch5', tab: 'standards' },
+      syllabus: { page: 'ch5', tab: 'syllabus' },
+      glossary: { page: 'ch5', tab: 'glossary' },
+    };
+    const mapped = legacyMap[rawPage];
+    if (mapped) {
+      return { page: mapped.page, subTab: options.subTab || mapped.tab };
+    }
+    return { page: rawPage, subTab: options.subTab };
+  };
+
+  const navigate = useCallback((rawPage, options = {}) => {
+    const { page, subTab } = resolveRoute(rawPage, options);
     const applyUpdate = () => {
       setActivePage(page);
+      if (subTab) {
+        setChapterSubTab((prev) => ({ ...prev, [page]: subTab }));
+      }
       if (options.accountId) setSelectedAccountId(options.accountId);
       if (options.workpaperId) setSelectedWorkpaperId(options.workpaperId);
       if (options.glossaryId !== undefined) setSelectedGlossaryId(options.glossaryId);
@@ -159,6 +188,8 @@ export function AppProvider({ children }) {
         setDepth,
         isDeep: depth === 'deep',
         activePage,
+        chapterSubTab,
+        setChapterSubTab,
         navigate,
         selectedAccountId,
         setSelectedAccountId,

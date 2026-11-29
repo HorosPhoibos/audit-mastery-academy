@@ -1,19 +1,11 @@
 import React from 'react';
 import {
-  LayoutDashboard,
-  Sparkles,
-  GitBranch,
+  Home,
+  Compass,
   BookOpenCheck,
   Building2,
-  Briefcase,
-  FolderKanban,
   FlaskConical,
-  Scale,
   Award,
-  BookMarked,
-  Compass,
-  FileCheck2,
-  ShieldAlert,
   X,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -30,37 +22,14 @@ export function getAuditorRank(count) {
 
 export const NAV_GROUPS = [
   {
-    label: 'Command',
+    label: 'Jalur Belajar Urut',
     items: [
-      { id: 'dashboard', label: 'Command Hub', icon: LayoutDashboard },
-      { id: 'beginner', label: 'Mulai dari Nol (Pemula)', icon: Sparkles, badge: 'Kasus' },
-      { id: 'lifecycle', label: 'Siklus Audit (A–F)', icon: GitBranch, badge: '5 Fase' },
-      { id: 'syllabus', label: 'Silabus Top-10 & CPA', icon: Compass, badge: '8 Modul' },
-    ],
-  },
-  {
-    label: 'Field Playbook (KAP)',
-    items: [
-      { id: 'accounts', label: 'Prosedur per Akun', icon: BookOpenCheck, badge: '18 Area' },
-      { id: 'industries', label: 'Audit per Industri', icon: Building2, badge: '12 Ind.' },
-      { id: 'other-services', label: 'Jasa Lain, Big 4 & OCI', icon: Briefcase, badge: 'FDD/AUP' },
-      { id: 'workpapers', label: 'KAP Workpaper Vault', icon: FolderKanban, badge: 'KKP' },
-      { id: 'ta-guide', label: 'Survival Guide TA Yr-1', icon: FileCheck2, badge: 'Field' },
-    ],
-  },
-  {
-    label: 'Interactive Labs & Forensik',
-    items: [
-      { id: 'labs', label: 'Simulasi & Kalkulator', icon: FlaskConical, badge: '5 Labs' },
-      { id: 'forensics', label: 'Forensik & Negosiasi', icon: ShieldAlert, badge: '15+CC' },
-      { id: 'standards', label: 'Indeks SA & SAK 2024+', icon: Scale, badge: 'IAI/Kieso' },
-    ],
-  },
-  {
-    label: 'CPA & Glosarium',
-    items: [
-      { id: 'cpa-drills', label: 'Latihan CPA & Flashcards', icon: Award, badge: 'Quiz' },
-      { id: 'glossary', label: 'Glosarium & Sumber', icon: BookMarked, badge: '48+' },
+      { id: 'dashboard', label: 'Beranda · Peta Belajar', icon: Home },
+      { id: 'ch1', label: 'Bab 1 · Dasar & Kasus Nyata', icon: Compass, badge: 'Mulai' },
+      { id: 'ch2', label: 'Bab 2 · Prosedur Akun & KKP', icon: BookOpenCheck, badge: '18 Akun' },
+      { id: 'ch3', label: 'Bab 3 · Industri & Jasa Lain', icon: Building2, badge: '12 Ind.' },
+      { id: 'ch4', label: 'Bab 4 · Lab Animasi & Fraud', icon: FlaskConical, badge: '5 Lab' },
+      { id: 'ch5', label: 'Bab 5 · Siap CPA & Pustaka', icon: Award, badge: 'CPA' },
     ],
   },
 ];
@@ -92,7 +61,7 @@ export default function Sidebar() {
           <div className="brand-mark">AM</div>
           <div style={{ minWidth: 0, flex: 1 }}>
             <div className="brand-title">AuditMastery</div>
-            <div className="brand-sub">TA Year-1 → CPA & Partner</div>
+            <div className="brand-sub">Belajar Audit Langkah demi Langkah</div>
           </div>
           {mobileMenuOpen && (
             <button
@@ -119,6 +88,7 @@ export default function Sidebar() {
                     type="button"
                     className={`nav-item ${active ? 'active' : ''}`}
                     onClick={() => navigate(item.id)}
+                    style={{ padding: '11px 12px', marginBottom: 4 }}
                   >
                     <Icon size={17} />
                     <span>{item.label}</span>
@@ -128,6 +98,24 @@ export default function Sidebar() {
               })}
             </div>
           ))}
+
+          <div
+            style={{
+              margin: '18px 8px 0',
+              padding: '12px 13px',
+              borderRadius: 'var(--radius-md)',
+              background: 'var(--bg-elevated)',
+              border: '1px solid var(--border-subtle)',
+              fontSize: 12,
+              lineHeight: 1.55,
+              color: 'var(--text-secondary)',
+            }}
+          >
+            <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: 3 }}>
+              Tips Membaca Nyaman:
+            </strong>
+            Ikuti urutan <strong>Bab 1 → Bab 5</strong>, atau arahkan kursor ke kode standar (misal <code>SA 210</code> / <code>PSAK 201</code>) untuk lihat artinya langsung!
+          </div>
         </nav>
 
         <div className="sidebar-footer">
@@ -137,7 +125,7 @@ export default function Sidebar() {
             onClick={() => setProgressOpen(true)}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: 12, fontWeight: 700 }}>Audit Mastery Progress</span>
+              <span style={{ fontSize: 12, fontWeight: 700 }}>Progres Belajar Kamu</span>
               <span className="num" style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-emerald-text)' }}>
                 {masteredCount}/{TOTAL_TRACKABLE}
               </span>

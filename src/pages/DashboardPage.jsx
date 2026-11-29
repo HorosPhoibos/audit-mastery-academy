@@ -1,311 +1,256 @@
 import React from 'react';
 import {
+  ArrowRight,
+  Search,
+  Compass,
+  BookOpenCheck,
+  Building2,
+  FlaskConical,
+  Award,
   Zap,
   GraduationCap,
-  Search,
-  ArrowRight,
-  BookOpenCheck,
-  FolderKanban,
-  ShieldAlert,
-  Award,
-  FileCheck2,
-  FlaskConical,
-  Scale,
-  CheckCircle2,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { ACCOUNTS_PLAYBOOK } from '../data/accountsData';
-import { ROADMAP_30_60_90 } from '../data/syllabusData';
-import AuditLifecycleFlow from '../components/labs/AuditLifecycleFlow';
-import GlossaryTerm from '../components/ui/GlossaryTerm';
-import { TOTAL_TRACKABLE } from '../components/layout/Sidebar';
+import { TOTAL_TRACKABLE, getAuditorRank } from '../components/layout/Sidebar';
+
+const LEARNING_STEPS = [
+  {
+    id: 'ch1',
+    num: '01',
+    title: 'Bab 1 · Dasar Audit, Kasus Nyata & Hari Pertama di KAP',
+    desc: 'Paling cocok buat mulai! Pelajari audit dari nol pakai 1 cerita nyata (PT Kopi Nusantara), animasi 3-Way Match & Rekonsiliasi Bank, alur A–F, plus 5 hal yang wajib dicek saat terima Trial Balance.',
+    tags: 'Pemula · ~15 menit',
+    icon: Compass,
+  },
+  {
+    id: 'ch2',
+    num: '02',
+    title: 'Bab 2 · Prosedur Audit 18 Akun & Contoh Kertas Kerja (KKP)',
+    desc: 'Panduan langkah demi langkah untuk setiap akun: Kas, Piutang, Stok, Aset Tetap, Utang/SURL, Pinjaman Bank (Covenant), Pajak, Imbalan Kerja, Konsolidasi, Transfer Pricing + contoh Excel KKP interaktif.',
+    tags: 'Referensi Harian Klien · 18 Akun',
+    icon: BookOpenCheck,
+  },
+  {
+    id: 'ch3',
+    num: '03',
+    title: 'Bab 3 · Audit 12 Industri, Jasa Lain KAP & Standar Big 4',
+    desc: 'Lihat beda tiap industri (Logistik tidak punya stok, Restoran pakai PB1, Konstruksi PPh Final), jasa lain (AUP, FDD, KPPK, Reviu, Kompilasi), kesetaraan dengan Big 4, dan panduan OCI.',
+    tags: '12 Industri · FDD/AUP · Big 4',
+    icon: Building2,
+  },
+  {
+    id: 'ch4',
+    num: '04',
+    title: 'Bab 4 · Lab Simulasi Interaktif, Fraud & Hadapi Klien',
+    desc: 'Praktik langsung 5 simulator (Vouching/Tracing, Materialitas, Rasio Fraud, Opini LAI, Rekonsiliasi Fiskal/Pajak), 15 Financial Shenanigans, dan skrip bicara saat CFO menolak AJE.',
+    tags: '5 Lab Interaktif · Forensik',
+    icon: FlaskConical,
+  },
+  {
+    id: 'ch5',
+    num: '05',
+    title: 'Bab 5 · Siap Ujian CPA, Indeks SA/PSAK 2024+ & Glosarium',
+    desc: 'Latihan 12 soal gaya CPA & 20 kartu 3D Flashcards, konverter PSAK lama→2024+, jembatan Kieso IFRS, silabus Top-10 Universitas, dan kamus 48+ istilah audit + YouTube/PDF.',
+    tags: 'CPA Ready · Kamus Lengkap',
+    icon: Award,
+  },
+];
+
+const QUICK_ACCOUNTS = [
+  { id: 'kas-bank', code: 'D1.D', label: 'Kas & Bank' },
+  { id: 'piutang', code: 'D1.E', label: 'Piutang & ECL' },
+  { id: 'aset-tetap', code: 'D1.J', label: 'Aset Tetap & Sewa' },
+  { id: 'utang-usaha', code: 'D1.N', label: 'Utang & SURL' },
+  { id: 'pinjaman-bank', code: 'D1.Q', label: 'Pinjaman Bank' },
+  { id: 'perpajakan', code: 'D1.U', label: 'Pajak & DTA/DTL' },
+  { id: 'pendapatan', code: 'D1.W', label: 'Pendapatan' },
+  { id: 'konsolidasi-grup', code: 'D2', label: 'Konsolidasi' },
+  { id: 'transfer-pricing', code: 'D7.TP', label: 'Transfer Pricing' },
+];
 
 export default function DashboardPage() {
-  const { depth, setDepth, navigate, setSearchOpen, masteredCount, quizBest } = useApp();
-
-  const shortcuts = [
-    {
-      title: 'Baru Terima Trial Balance?',
-      sub: '5 TB Sanity Checks + Copyable Email PBC + Kode Warna Excel',
-      badge: 'Day-1 TA',
-      icon: FileCheck2,
-      color: 'emerald',
-      onClick: () => navigate('ta-guide'),
-    },
-    {
-      title: 'Mau Audit Pinjaman Bank (D1.Q)?',
-      sub: 'Konfirmasi Bank, Covenant Breach PSAK 201 Par. 74–75, EIR & Accrued Interest',
-      badge: 'D1.Q Playbook',
-      icon: BookOpenCheck,
-      color: 'cobalt',
-      onClick: () => navigate('accounts', { accountId: 'pinjaman-bank' }),
-    },
-    {
-      title: 'Buka KAP Workpaper Vault',
-      sub: 'Format Folder Nyata A–F + 5 Lead Schedules dengan Toggle AJE & Tickmark',
-      badge: 'KKP Live',
-      icon: FolderKanban,
-      color: 'gold',
-      onClick: () => navigate('workpapers', { workpaperId: 'D1.Q' }),
-    },
-    {
-      title: 'Radar Fraud & Skrip Klien Marah',
-      sub: 'Financial Shenanigans, Skandal Lessambo & Crucial Conversations',
-      badge: 'Forensik+CC',
-      icon: ShieldAlert,
-      color: 'crimson',
-      onClick: () => navigate('forensics'),
-    },
-  ];
-
+  const { depth, setDepth, navigate, setSearchOpen, masteredCount } = useApp();
   const pct = Math.min(100, Math.round((masteredCount / TOTAL_TRACKABLE) * 100));
 
   return (
-    <div style={{ display: 'grid', gap: 22 }}>
-      {/* Hero Command Header */}
-      <div
+    <div style={{ display: 'grid', gap: 32, maxWidth: 900, margin: '0 auto' }}>
+      {/* 1. CALM, CLEAN HERO — ZERO CLUTTER */}
+      <section style={{ paddingTop: 6 }}>
+        <div
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 8,
+            fontSize: 12.5,
+            fontWeight: 700,
+            color: 'var(--accent-emerald-text)',
+            background: 'var(--accent-emerald-soft)',
+            padding: '5px 12px',
+            borderRadius: 99,
+            marginBottom: 14,
+          }}
+        >
+          Peta Belajar Terarah · {getAuditorRank(masteredCount)} ({pct}% Selesai)
+        </div>
+
+        <h1
+          style={{
+            fontSize: 'clamp(1.7rem, 1.35rem + 1.5vw, 2.35rem)',
+            fontWeight: 800,
+            lineHeight: 1.22,
+            letterSpacing: '-0.025em',
+            marginBottom: 12,
+          }}
+        >
+          Belajar Audit dari Nol sampai Siap Kerja & CPA — Cukup Ikuti 5 Bab Berurutan.
+        </h1>
+
+        <p
+          style={{
+            fontSize: 16,
+            color: 'var(--text-secondary)',
+            lineHeight: 1.75,
+            maxWidth: '64ch',
+            marginBottom: 22,
+          }}
+        >
+          Tidak perlu bingung mau mulai dari mana. Ikuti <strong>Bab 1 → Bab 5</strong> secara urut, atau langsung lompat ke akun yang sedang kamu kerjakan hari ini. Arahkan kursor ke kode seperti <code>SA 210</code> atau <code>PSAK 201</code> kapan saja untuk melihat artinya secara instan.
+        </p>
+
+        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+          <button
+            type="button"
+            className="btn btn-primary"
+            style={{ padding: '12px 20px', fontSize: 14.5 }}
+            onClick={() => navigate('ch1', { subTab: 'story' })}
+          >
+            Mulai dari Bab 1 (Paling Gampang) <ArrowRight size={16} />
+          </button>
+
+          <button
+            type="button"
+            className="btn btn-secondary"
+            style={{ padding: '12px 18px', fontSize: 14 }}
+            onClick={() => setSearchOpen(true)}
+          >
+            <Search size={15} /> Cari Cepat Apa Saja (⌘K)
+          </button>
+        </div>
+      </section>
+
+      {/* 2. SIMPLE MODE EXPLAINER BAR */}
+      <section
         className="card"
         style={{
-          padding: '28px 28px 24px',
-          background:
-            'linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-surface) 100%)',
-          position: 'relative',
-          overflow: 'hidden',
+          padding: '16px 20px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 16,
+          flexWrap: 'wrap',
+          background: 'var(--bg-surface)',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 20, flexWrap: 'wrap' }}>
-          <div style={{ maxWidth: 680 }}>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
-              <span className="badge badge-cobalt">SPAP / SA IAPI & ISA</span>
-              <span className="badge badge-emerald">SAK Online IAI (PSAK 2024+)</span>
-              <span className="badge badge-gold">Top-10 Univ + CPA Ready</span>
-            </div>
-            <h1 className="page-title" style={{ marginBottom: 8 }}>
-              AuditMastery Academy — Buku Pegangan Harian Technical Assistant hingga Signing Partner
-            </h1>
-            <p style={{ fontSize: 14.5, color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: 16 }}>
-              Semua yang kamu butuhkan di meja kerja KAP setiap hari: dari panduan langkah-demi-langkah 18 akun KKP (
-              <code>D1.D</code> s.d. <code>D7.TP</code>), cara menguji <GlossaryTerm id="vouching">Vouching</GlossaryTerm> vs{' '}
-              <GlossaryTerm id="tracing">Tracing</GlossaryTerm>, menghitung <GlossaryTerm id="overall-materiality">Materialitas</GlossaryTerm>,
-              mendeteksi <em>Financial Shenanigans</em>, hingga latihan CPA Indonesia & US CPA!
-            </p>
-
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                className="btn btn-primary"
-                style={{ background: 'var(--accent-emerald)' }}
-                onClick={() => navigate('beginner')}
-              >
-                <Zap size={16} /> Mulai dari Nol · Kasus Nyata + Animasi
-              </button>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => navigate('accounts', { accountId: 'kas-bank' })}
-              >
-                <BookOpenCheck size={16} /> Prosedur 18 Akun (D1.D–D7.TP)
-              </button>
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={() => navigate('industries')}
-              >
-                <Award size={16} /> 12 Industri (Logistik, F&B, Bank...)
-              </button>
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={() => navigate('labs')}
-              >
-                <FlaskConical size={16} /> 5 Simulator Interaktif
-              </button>
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={() => setSearchOpen(true)}
-              >
-                <Search size={15} /> Cari Cepat (⌘K)
-              </button>
-            </div>
-          </div>
-
-          {/* Live Telemetry Box */}
-          <div
-            style={{
-              minWidth: 230,
-              flex: '0 0 auto',
-              padding: 16,
-              borderRadius: 'var(--radius-md)',
-              background: 'var(--bg-elevated)',
-              border: '1px solid var(--border-subtle)',
-              display: 'grid',
-              gap: 10,
-            }}
-          >
-            <div style={{ fontSize: 11.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)' }}>
-              Mode Belajar Aktif
-            </div>
-            <div style={{ display: 'flex', gap: 6 }}>
-              <button
-                type="button"
-                className={`chip ${depth === 'quick' ? 'active' : ''}`}
-                style={{ flex: 1, fontSize: 12 }}
-                onClick={() => setDepth('quick')}
-              >
-                <Zap size={12} style={{ marginRight: 4, verticalAlign: -1 }} /> Ringkas
-              </button>
-              <button
-                type="button"
-                className={`chip ${depth === 'deep' ? 'active' : ''}`}
-                style={{ flex: 1, fontSize: 12 }}
-                onClick={() => setDepth('deep')}
-              >
-                <GraduationCap size={12} style={{ marginRight: 4, verticalAlign: -1 }} /> Mendalam
-              </button>
-            </div>
-            <div style={{ fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-              {depth === 'quick'
-                ? 'Ringkas (Field Mode): Fokus langkah cepat untuk eksekusi KKP harian di lapangan.'
-                : 'Mendalam (CPA Mode): Buka penuh teori SA/PSAK, Red Flags, Review Notes, AJE & jebakan ujian!'}
-            </div>
-            <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: 10, display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
-              <span>Sign-Off: <strong className="num">{masteredCount}/{TOTAL_TRACKABLE} ({pct}%)</strong></span>
-              <span>CPA Quiz: <strong className="num">{quizBest}/12</strong></span>
-            </div>
-          </div>
+        <div style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.55, flex: '1 1 320px' }}>
+          <strong style={{ color: 'var(--text-primary)' }}>Pilih Gaya Bacaan:</strong>{' '}
+          {depth === 'quick'
+            ? 'Mode Ringkas aktif — menampilkan langkah inti paling gampang dibaca dulu (cocok saat pemula atau buru-buru di klien).'
+            : 'Mode Mendalam aktif — membuka seluruh detail teori SA/PSAK, Fraud Radar, Review Notes, dan contoh Jurnal AJE.'}
         </div>
-      </div>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button
+            type="button"
+            className={`chip ${depth === 'quick' ? 'active' : ''}`}
+            onClick={() => setDepth('quick')}
+          >
+            <Zap size={13} style={{ marginRight: 5, verticalAlign: -2 }} /> Ringkas (Santai)
+          </button>
+          <button
+            type="button"
+            className={`chip ${depth === 'deep' ? 'active' : ''}`}
+            onClick={() => setDepth('deep')}
+          >
+            <GraduationCap size={13} style={{ marginRight: 5, verticalAlign: -2 }} /> Mendalam (Detail CPA)
+          </button>
+        </div>
+      </section>
 
-      {/* Quick Field Shortcuts */}
-      <div className="grid-4">
-        {shortcuts.map((s) => {
-          const Icon = s.icon;
-          return (
-            <button
-              key={s.title}
-              type="button"
-              onClick={s.onClick}
-              className="card"
-              style={{
-                padding: 18,
-                textAlign: 'left',
-                cursor: 'pointer',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 8,
-                transition: 'transform 160ms ease, border-color 160ms ease',
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div
-                  style={{
-                    width: 34,
-                    height: 34,
-                    borderRadius: 9,
-                    background: `var(--accent-${s.color}-soft)`,
-                    color: s.color === 'cobalt' ? 'var(--accent-cobalt)' : `var(--accent-${s.color}-text)`,
-                    display: 'grid',
-                    placeItems: 'center',
-                  }}
-                >
-                  <Icon size={18} />
+      {/* 3. LINEAR 5-CHAPTER LEARNING PATH */}
+      <section style={{ display: 'grid', gap: 14 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 8 }}>
+          <h2 style={{ fontSize: 19, fontWeight: 800 }}>Jalur Belajar Berurutan (Bab 1 → Bab 5)</h2>
+          <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>Klik bab mana saja untuk mulai membaca</span>
+        </div>
+
+        <div style={{ display: 'grid', gap: 12 }}>
+          {LEARNING_STEPS.map((step) => {
+            const Icon = step.icon;
+            return (
+              <button
+                key={step.id}
+                type="button"
+                onClick={() => navigate(step.id)}
+                className="card journey-step-card"
+              >
+                <div className="journey-step-num">
+                  <Icon size={20} />
                 </div>
-                <span className={`badge badge-${s.color}`}>{s.badge}</span>
-              </div>
-              <div style={{ fontSize: 14.5, fontWeight: 800, color: 'var(--text-primary)' }}>{s.title}</div>
-              <div style={{ fontSize: 12.5, color: 'var(--text-secondary)', lineHeight: 1.5, flex: 1 }}>{s.sub}</div>
-              <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-cobalt)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                Buka Sekarang <ArrowRight size={13} />
-              </div>
-            </button>
-          );
-        })}
-      </div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 4 }}>
+                    <span style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-primary)' }}>
+                      {step.title}
+                    </span>
+                    <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-muted)' }}>
+                      {step.tags}
+                    </span>
+                  </div>
+                  <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.65, margin: 0 }}>
+                    {step.desc}
+                  </p>
+                </div>
+                <ArrowRight size={18} style={{ color: 'var(--accent-cobalt)', flexShrink: 0 }} />
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
-      {/* Embedded Animated 5-Phase Audit Lifecycle */}
-      <AuditLifecycleFlow compact />
-
-      {/* Quick Account Index Matrix */}
-      <div className="card" style={{ padding: 22 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 14 }}>
+      {/* 4. QUICK FIELD SHORTCUTS (CALM & COMPACT) */}
+      <section className="card" style={{ padding: '20px 22px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 12 }}>
           <div>
-            <span className="eyebrow" style={{ color: 'var(--accent-emerald-text)' }}>
-              Akses Instan 18 Area KKP (Termasuk Investasi, Goodwill, Konsolidasi & Transfer Pricing)
-            </span>
-            <h3 style={{ fontSize: 18, fontWeight: 800, marginTop: 2 }}>
-              Mau Audit Akun Apa Hari Ini? Klik Langsung Indeks KKP-nya!
-            </h3>
+            <h2 style={{ fontSize: 16.5, fontWeight: 800 }}>Lagi Kerja di Klien? Lompat Langsung ke Akunnya:</h2>
+            <p style={{ fontSize: 13.5, color: 'var(--text-muted)', marginTop: 2 }}>
+              Pilih akun di bawah untuk langsung melihat langkah prosedur & jurnal AJE-nya.
+            </p>
           </div>
-          <button type="button" className="btn btn-secondary" onClick={() => navigate('accounts')}>
-            Lihat Semua 18 Playbook <ArrowRight size={14} />
+          <button
+            type="button"
+            className="btn btn-ghost"
+            style={{ fontSize: 13 }}
+            onClick={() => navigate('ch2', { subTab: 'accounts' })}
+          >
+            Semua 18 Akun <ArrowRight size={14} />
           </button>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))', gap: 10 }}>
-          {ACCOUNTS_PLAYBOOK.map((acc) => (
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {QUICK_ACCOUNTS.map((a) => (
             <button
-              key={acc.id}
+              key={a.id}
               type="button"
-              onClick={() => navigate('accounts', { accountId: acc.id })}
-              style={{
-                textAlign: 'left',
-                padding: '11px 13px',
-                borderRadius: 'var(--radius-sm)',
-                border: '1px solid var(--border-subtle)',
-                background: 'var(--bg-surface)',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                color: 'var(--text-primary)',
-              }}
+              className="chip"
+              style={{ padding: '8px 13px', fontSize: 13 }}
+              onClick={() => navigate('accounts', { accountId: a.id })}
             >
-              <span
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 11.5,
-                  fontWeight: 800,
-                  padding: '3px 7px',
-                  borderRadius: 6,
-                  background: 'var(--accent-cobalt-soft)',
-                  color: 'var(--accent-cobalt)',
-                  flexShrink: 0,
-                }}
-              >
-                {acc.kkpIndex}
-              </span>
-              <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: 13, fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  {acc.name}
-                </div>
-                <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{acc.standards[0]} · {acc.standards[1] || acc.category}</div>
-              </div>
+              <strong style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent-cobalt)', marginRight: 6 }}>
+                {a.code}
+              </strong>
+              {a.label}
             </button>
           ))}
         </div>
-      </div>
-
-      {/* 30-60-90 Day Roadmap Preview */}
-      <div className="grid-3">
-        {ROADMAP_30_60_90.map((r) => (
-          <div key={r.phase} className="card" style={{ padding: 18 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-              <span className={`badge badge-${r.color}`}>{r.phase}</span>
-              <Scale size={14} style={{ color: 'var(--text-muted)' }} />
-            </div>
-            <h4 style={{ fontSize: 15.5, fontWeight: 800, marginBottom: 10 }}>{r.title}</h4>
-            <div style={{ display: 'grid', gap: 7 }}>
-              {r.goals.map((g, i) => (
-                <div key={i} style={{ display: 'flex', gap: 7, fontSize: 12.5, color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                  <CheckCircle2 size={14} style={{ color: 'var(--accent-emerald)', flexShrink: 0, marginTop: 2 }} />
-                  <span>{g}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+      </section>
     </div>
   );
 }

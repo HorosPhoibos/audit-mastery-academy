@@ -7,56 +7,17 @@ import ProgressDrawer from './components/ui/ProgressDrawer';
 import GlobalStandardHovercard from './components/ui/GlobalStandardHovercard';
 
 import DashboardPage from './pages/DashboardPage';
-import BeginnerWalkthroughPage from './pages/BeginnerWalkthroughPage';
-import LifecyclePage from './pages/LifecyclePage';
-import SyllabusPage from './pages/SyllabusPage';
-import AccountProceduresPage from './pages/AccountProceduresPage';
-import IndustryPlaybooksPage from './pages/IndustryPlaybooksPage';
-import OtherServicesBig4Page from './pages/OtherServicesBig4Page';
-import WorkpaperVaultPage from './pages/WorkpaperVaultPage';
-import TaSurvivalGuidePage from './pages/TaSurvivalGuidePage';
-import LabsHubPage from './pages/LabsHubPage';
-import ForensicsPage from './pages/ForensicsPage';
-import StandardsPage from './pages/StandardsPage';
-import CpaDrillsPage from './pages/CpaDrillsPage';
-import GlossaryPage from './pages/GlossaryPage';
+import ChapterHubPage from './pages/ChapterHubPage';
 
 function AppShell() {
   const { activePage } = useApp();
 
   const renderPage = () => {
-    switch (activePage) {
-      case 'dashboard':
-        return <DashboardPage />;
-      case 'beginner':
-        return <BeginnerWalkthroughPage />;
-      case 'lifecycle':
-        return <LifecyclePage />;
-      case 'syllabus':
-        return <SyllabusPage />;
-      case 'accounts':
-        return <AccountProceduresPage />;
-      case 'industries':
-        return <IndustryPlaybooksPage />;
-      case 'other-services':
-        return <OtherServicesBig4Page />;
-      case 'workpapers':
-        return <WorkpaperVaultPage />;
-      case 'ta-guide':
-        return <TaSurvivalGuidePage />;
-      case 'labs':
-        return <LabsHubPage />;
-      case 'forensics':
-        return <ForensicsPage />;
-      case 'standards':
-        return <StandardsPage />;
-      case 'cpa-drills':
-        return <CpaDrillsPage />;
-      case 'glossary':
-        return <GlossaryPage />;
-      default:
-        return <DashboardPage />;
+    if (activePage === 'dashboard') return <DashboardPage />;
+    if (['ch1', 'ch2', 'ch3', 'ch4', 'ch5'].includes(activePage)) {
+      return <ChapterHubPage chapterId={activePage} />;
     }
+    return <DashboardPage />;
   };
 
   return (
@@ -69,7 +30,7 @@ function AppShell() {
           {renderPage()}
           <footer
             style={{
-              marginTop: 42,
+              marginTop: 48,
               paddingTop: 18,
               borderTop: '1px solid var(--border-subtle)',
               display: 'flex',
@@ -77,14 +38,14 @@ function AppShell() {
               alignItems: 'center',
               flexWrap: 'wrap',
               gap: 10,
-              fontSize: 12,
+              fontSize: 12.5,
               color: 'var(--text-muted)',
             }}
           >
             <span>
-              <strong>AuditMastery Academy</strong> · Referensi Harian Technical Assistant → CPA & Partner (SPAP IAPI · SAK Online IAI 2024+)
+              <strong>AuditMastery Academy</strong> · Belajar Audit Terarah Bab 1 → Bab 5 (SPAP IAPI · SAK Online IAI 2024+)
             </span>
-            <span>Tekan ⌘K / Ctrl+K kapan saja untuk pencarian instan</span>
+            <span>Tip: Tekan ⌘K / Ctrl+K untuk cari cepat, atau arahkan kursor ke kode SA/PSAK</span>
           </footer>
         </main>
       </div>
