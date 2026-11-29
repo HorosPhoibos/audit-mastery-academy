@@ -86,9 +86,9 @@ export default function TaSurvivalGuidePage() {
       {/* PBC Chase Email Template + Review Note 3-Part Formula */}
       <div className="grid-2" style={{ gap: 18, alignItems: 'start' }}>
         <div className="card" style={{ padding: 20 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 8 }}>
-            <h3 style={{ fontSize: 16, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 7 }}>
-              <Mail size={16} style={{ color: 'var(--accent-cobalt)' }} /> Template Email Follow-Up PBC
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', marginBottom: 12, gap: 8 }}>
+            <h3 style={{ fontSize: 16, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 7, margin: 0 }}>
+              <Mail size={16} style={{ color: 'var(--accent-cobalt)', flexShrink: 0 }} /> Template Email Follow-Up PBC
             </h3>
             <button type="button" className="btn btn-secondary" style={{ fontSize: 12, padding: '6px 11px' }} onClick={copyTemplate}>
               {copied ? <><Check size={14} /> Tersalin!</> : <><Copy size={14} /> Salin Template</>}
@@ -99,12 +99,14 @@ export default function TaSurvivalGuidePage() {
               margin: 0,
               padding: 14,
               borderRadius: 'var(--radius-sm)',
-              background: 'var(--bg-surface)',
+              background: 'var(--bg-subtle)',
               border: '1px solid var(--border-subtle)',
               fontFamily: 'var(--font-sans)',
               fontSize: 12.5,
               lineHeight: 1.6,
               whiteSpace: 'pre-wrap',
+              overflowWrap: 'anywhere',
+              maxWidth: '100%',
               color: 'var(--text-secondary)',
             }}
           >

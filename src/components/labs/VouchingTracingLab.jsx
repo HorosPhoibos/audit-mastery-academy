@@ -53,7 +53,7 @@ export default function VouchingTracingLab() {
             <button
               type="button"
               className={`btn ${!isVouching ? 'btn-primary' : 'btn-secondary'}`}
-              style={!isVouching ? { background: 'var(--accent-emerald)' } : undefined}
+              style={!isVouching ? { background: 'var(--btn-emerald-bg)' } : undefined}
               onClick={() => setMode('tracing')}
             >
               Tracing (Completeness) <ArrowRight size={15} />
@@ -79,7 +79,7 @@ export default function VouchingTracingLab() {
           <span style={{ fontSize: 13, fontWeight: 700 }}>
             Simulasikan Hasil Pengujian di Lapangan:
           </span>
-          <div style={{ display: 'flex', gap: 8 }}>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button
               type="button"
               className={`chip ${!isFraud ? 'active' : ''}`}
@@ -91,7 +91,7 @@ export default function VouchingTracingLab() {
             <button
               type="button"
               className={`chip ${isFraud ? 'active' : ''}`}
-              style={isFraud ? { background: 'var(--accent-crimson)', borderColor: 'var(--accent-crimson)' } : undefined}
+              style={isFraud ? { background: 'var(--btn-crimson-bg)', borderColor: 'var(--btn-crimson-bg)' } : undefined}
               onClick={() => setScenario('fraud')}
             >
               <AlertTriangle size={13} style={{ marginRight: 5, verticalAlign: -2 }} />
@@ -102,18 +102,15 @@ export default function VouchingTracingLab() {
 
         {/* Animated Bidirectional SVG */}
         <div
+          className="svg-scroll-wrap"
           style={{
-            background: 'var(--bg-surface)',
-            border: `1px solid ${isFraud ? 'rgba(220,38,38,0.35)' : 'var(--border-subtle)'}`,
-            borderRadius: 'var(--radius-md)',
-            padding: '18px 12px',
-            overflowX: 'auto',
+            borderColor: isFraud ? 'var(--accent-crimson-border)' : 'var(--border-subtle)',
             marginBottom: 18,
           }}
         >
           <svg
             viewBox="0 0 905 185"
-            style={{ width: '100%', minWidth: 640, height: 'auto', display: 'block' }}
+            style={{ width: '100%', minWidth: 580, height: 'auto', display: 'block' }}
             role="img"
             aria-label="Animasi arah pengujian Vouching dan Tracing"
           >

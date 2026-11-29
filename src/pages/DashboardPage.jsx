@@ -151,13 +151,13 @@ export default function DashboardPage() {
           background: 'var(--bg-surface)',
         }}
       >
-        <div style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.55, flex: '1 1 320px' }}>
+        <div style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.55, flex: '1 1 240px', minWidth: 0 }}>
           <strong style={{ color: 'var(--text-primary)' }}>Pilih Gaya Bacaan:</strong>{' '}
           {depth === 'quick'
             ? 'Mode Ringkas aktif — menampilkan langkah inti paling gampang dibaca dulu (cocok saat pemula atau buru-buru di klien).'
             : 'Mode Mendalam aktif — membuka seluruh detail teori SA/PSAK, Fraud Radar, Review Notes, dan contoh Jurnal AJE.'}
         </div>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button
             type="button"
             className={`chip ${depth === 'quick' ? 'active' : ''}`}

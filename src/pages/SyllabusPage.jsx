@@ -92,7 +92,7 @@ export default function SyllabusPage() {
               <Globe2 size={18} /> Perbandingan Silabus Audit Top-10 Universitas Dunia + Indonesia
             </h2>
           </div>
-          <div style={{ display: 'flex', gap: 6 }}>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             {['Semua', 'US', 'UK', 'ID'].map((r) => (
               <button
                 key={r}
@@ -144,7 +144,7 @@ export default function SyllabusPage() {
         <div className="grid-2">
           {CORE_TEXTBOOKS.map((b) => (
             <div key={b.title} className="card" style={{ padding: 18 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, marginBottom: 6 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
                 <h3 style={{ fontSize: 15, fontWeight: 800, lineHeight: 1.4 }}>{b.title}</h3>
                 <span className="badge badge-gold" style={{ flexShrink: 0 }}>{b.bestFor}</span>
               </div>

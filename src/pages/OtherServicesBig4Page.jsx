@@ -152,7 +152,7 @@ export default function OtherServicesBig4Page() {
             </p>
 
             <div className="grid-2" style={{ gap: 18, alignItems: 'start' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10, padding: 14, borderRadius: 'var(--radius-md)', background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 165px), 1fr))', gap: 10, padding: 14, borderRadius: 'var(--radius-md)', background: 'var(--bg-subtle)', border: '1px solid var(--border-subtle)' }}>
                 {[
                   { label: 'Reported EBITDA Target (M)', val: reportedEbitda, set: setReportedEbitda, min: 0 },
                   { label: '− One-Off Gain (Jual Tanah, M)', val: oneOffGain, set: setOneOffGain, min: 0 },
@@ -191,7 +191,7 @@ export default function OtherServicesBig4Page() {
               </div>
 
               <div style={{ display: 'grid', gap: 10 }}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 155px), 1fr))', gap: 10 }}>
                   <div className="card" style={{ padding: 12 }}>
                     <div style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 700 }}>Normalized EBITDA (QoE)</div>
                     <div className="num" style={{ fontSize: 20, fontWeight: 800, color: 'var(--accent-cobalt)' }}>{fmtM(normalizedEbitda)}</div>

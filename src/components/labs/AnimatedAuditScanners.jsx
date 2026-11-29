@@ -41,7 +41,7 @@ export function ThreeWayMatchScanner() {
           <button
             type="button"
             className={`chip ${isFraud ? 'active' : ''}`}
-            style={isFraud ? { background: 'var(--accent-crimson)', borderColor: 'var(--accent-crimson)' } : undefined}
+            style={isFraud ? { background: 'var(--btn-crimson-bg)', borderColor: 'var(--btn-crimson-bg)' } : undefined}
             onClick={() => setScenario('fraud')}
           >
             <AlertTriangle size={13} style={{ marginRight: 4, verticalAlign: -2 }} /> Kasus Cutoff Fraud!
@@ -51,17 +51,13 @@ export function ThreeWayMatchScanner() {
 
       {/* Animated SVG Scanner */}
       <div
-        className={paused ? 'motion-paused' : ''}
+        className={`svg-scroll-wrap ${paused ? 'motion-paused' : ''}`}
         style={{
-          background: 'var(--bg-surface)',
-          border: `1.5px solid ${isFraud ? 'rgba(220,38,38,0.4)' : 'var(--border-subtle)'}`,
-          borderRadius: 'var(--radius-md)',
-          padding: '16px 12px',
-          overflowX: 'auto',
+          borderColor: isFraud ? 'var(--accent-crimson-border)' : 'var(--border-subtle)',
           marginBottom: 14,
         }}
       >
-        <svg viewBox="0 0 920 235" style={{ width: '100%', minWidth: 680, height: 'auto', display: 'block' }} role="img" aria-label="Simulasi scanner animasi 3-Way Match auditor">
+        <svg viewBox="0 0 920 235" style={{ width: '100%', minWidth: 580, height: 'auto', display: 'block' }} role="img" aria-label="Simulasi scanner animasi 3-Way Match auditor">
           <defs>
             <linearGradient id="scanBeamClean" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="rgba(37,99,235,0)" />
@@ -233,7 +229,7 @@ export function BankReconKitingAnimator() {
           <button
             type="button"
             className={`chip ${isKiting ? 'active' : ''}`}
-            style={isKiting ? { background: 'var(--accent-crimson)', borderColor: 'var(--accent-crimson)' } : undefined}
+            style={isKiting ? { background: 'var(--btn-crimson-bg)', borderColor: 'var(--btn-crimson-bg)' } : undefined}
             onClick={() => setMode('kiting')}
           >
             <ScanLine size={13} style={{ marginRight: 4, verticalAlign: -2 }} /> Deteksi Fraud Kiting!
@@ -242,18 +238,14 @@ export function BankReconKitingAnimator() {
       </div>
 
       <div
-        className={paused ? 'motion-paused' : ''}
+        className={`svg-scroll-wrap ${paused ? 'motion-paused' : ''}`}
         style={{
-          background: 'var(--bg-surface)',
-          border: `1.5px solid ${isKiting ? 'rgba(220,38,38,0.4)' : 'var(--border-subtle)'}`,
-          borderRadius: 'var(--radius-md)',
-          padding: '16px 12px',
-          overflowX: 'auto',
+          borderColor: isKiting ? 'var(--accent-crimson-border)' : 'var(--border-subtle)',
           marginBottom: 14,
         }}
       >
         {!isKiting ? (
-          <svg viewBox="0 0 880 215" style={{ width: '100%', minWidth: 640, height: 'auto', display: 'block' }} role="img" aria-label="Animasi rekonsiliasi saldo bank dan saldo buku">
+          <svg viewBox="0 0 880 215" style={{ width: '100%', minWidth: 560, height: 'auto', display: 'block' }} role="img" aria-label="Animasi rekonsiliasi saldo bank dan saldo buku">
             {/* Left: Bank Balance */}
             <rect x="20" y="20" width="250" height="175" rx="12" fill="var(--bg-elevated)" stroke="var(--accent-cobalt)" strokeWidth="2" />
             <text x="36" y="45" fontFamily="var(--font-mono)" fontWeight="800" fontSize="11.5" fill="var(--accent-cobalt)">SISI REKENING KORAN (BANK)</text>
@@ -285,7 +277,7 @@ export function BankReconKitingAnimator() {
             <text x="626" y="168" fontSize="10.5" fill="var(--text-muted)">(Belum dijurnal klien → AJE!)</text>
           </svg>
         ) : (
-          <svg viewBox="0 0 880 215" style={{ width: '100%', minWidth: 640, height: 'auto', display: 'block' }} role="img" aria-label="Animasi deteksi fraud kiting transfer antarbank melewati 31 Desember">
+          <svg viewBox="0 0 880 215" style={{ width: '100%', minWidth: 560, height: 'auto', display: 'block' }} role="img" aria-label="Animasi deteksi fraud kiting transfer antarbank melewati 31 Desember">
             {/* Cutoff Wall 31 Dec */}
             <line x1="440" y1="16" x2="440" y2="200" stroke="var(--accent-crimson)" strokeWidth="3" strokeDasharray="6 6" />
             <rect x="355" y="10" width="170" height="24" rx="12" fill="var(--accent-crimson)" />

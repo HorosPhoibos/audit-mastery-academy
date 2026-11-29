@@ -87,7 +87,7 @@ export default function CpaDrillLab() {
     <div style={{ display: 'grid', gap: 18 }}>
       {/* Tab Switcher */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button
             type="button"
             className={`btn ${tab === 'quiz' ? 'btn-primary' : 'btn-secondary'}`}
@@ -104,7 +104,7 @@ export default function CpaDrillLab() {
           </button>
         </div>
 
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <span className="badge badge-cobalt num">Skor Terbaik: {quizBest}/12</span>
           <span className="badge badge-emerald num">Flashcards Kuasai: {masteredCardsCount}/20</span>
         </div>
@@ -370,11 +370,11 @@ export default function CpaDrillLab() {
               <ChevronLeft size={15} /> Kartu Sebelumnya
             </button>
 
-            <div style={{ display: 'flex', gap: 6 }}>
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               {[
-                { key: 'again', label: 'Ulangi', tone: 'crimson' },
-                { key: 'unsure', label: 'Ragu', tone: 'gold' },
-                { key: 'mastered', label: 'Kuasai ✓', tone: 'emerald' },
+                { key: 'again', label: 'Ulangi', bg: 'var(--btn-crimson-bg)' },
+                { key: 'unsure', label: 'Ragu', bg: 'var(--btn-gold-bg)' },
+                { key: 'mastered', label: 'Kuasai ✓', bg: 'var(--btn-emerald-bg)' },
               ].map((r) => {
                 const active = flashcardStatus[currentCard.id] === r.key;
                 return (
@@ -385,8 +385,8 @@ export default function CpaDrillLab() {
                     style={
                       active
                         ? {
-                            background: `var(--accent-${r.tone})`,
-                            borderColor: `var(--accent-${r.tone})`,
+                            background: r.bg,
+                            borderColor: r.bg,
                           }
                         : undefined
                     }

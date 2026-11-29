@@ -151,7 +151,7 @@ export default function ProgressDrawer() {
         </div>
 
         <div style={{ padding: '16px 22px', background: 'var(--bg-surface)', borderBottom: '1px solid var(--border-subtle)' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, marginBottom: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 140px), 1fr))', gap: 10, marginBottom: 12 }}>
             <div className="card" style={{ padding: '10px 12px' }}>
               <div style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 600 }}>Sign-Off KKP</div>
               <div className="num" style={{ fontSize: 20, fontWeight: 800, color: 'var(--accent-emerald-text)' }}>
@@ -263,6 +263,8 @@ export default function ProgressDrawer() {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 10,
             background: 'var(--bg-surface)',
           }}
         >

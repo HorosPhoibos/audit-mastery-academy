@@ -134,7 +134,7 @@ export default function WorkpaperVault() {
       </div>
 
       {/* Main 2-Column Split: Left KAP Folder Tree + Right Live Lead Schedule */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(250px, 310px) minmax(0, 1fr)', gap: 18, alignItems: 'start' }} className="wp-grid-responsive">
+      <div className="split-sidebar-layout wp-grid-responsive">
         {/* LEFT PANE: REAL KAP FOLDER STRUCTURE */}
         <div className="card" style={{ padding: 16 }}>
           <div style={{ fontSize: 12, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', marginBottom: 10 }}>
@@ -255,16 +255,18 @@ export default function WorkpaperVault() {
             {/* KKP Stamp Header */}
             <div
               style={{
-                display: 'grid',
-                gridTemplateColumns: 'minmax(0, 1fr) auto',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'flex-start',
+                flexWrap: 'wrap',
                 gap: 12,
                 paddingBottom: 14,
                 borderBottom: '2px solid var(--border-strong)',
                 marginBottom: 14,
               }}
             >
-              <div>
-                <div style={{ fontSize: 11.5, fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
+              <div style={{ flex: '1 1 240px', minWidth: 0 }}>
+                <div style={{ fontSize: 11.5, fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', overflowWrap: 'anywhere' }}>
                   KLIEN: {wp.client} · FYE: {wp.fye}
                 </div>
                 <h3 style={{ fontSize: 18, fontWeight: 800, marginTop: 2 }}>{wp.title}</h3>
@@ -272,7 +274,7 @@ export default function WorkpaperVault() {
                   <strong>Prepared:</strong> {wp.preparedBy} &nbsp;|&nbsp; <strong>Reviewed:</strong> {wp.reviewedBy}
                 </div>
               </div>
-              <div style={{ textAlign: 'right' }}>
+              <div style={{ textAlign: 'right', flexShrink: 0 }}>
                 <div
                   style={{
                     display: 'inline-block',
@@ -420,10 +422,10 @@ export default function WorkpaperVault() {
 
           {/* Interactive Tickmark Inspector */}
           <div className="card" style={{ padding: 18 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
               <div style={{ fontSize: 13, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 6 }}>
-                <Sparkles size={15} style={{ color: 'var(--accent-crimson)' }} />
-                Interactive Tickmark Legend (Klik untuk sorot baris KKP di atas)
+                <Sparkles size={15} style={{ color: 'var(--accent-crimson)', flexShrink: 0 }} />
+                <span>Interactive Tickmark Legend (Klik untuk sorot baris KKP di atas)</span>
               </div>
               {activeTick && (
                 <button type="button" className="btn btn-ghost" style={{ fontSize: 11.5, padding: '3px 8px' }} onClick={() => setActiveTick(null)}>
@@ -431,7 +433,7 @@ export default function WorkpaperVault() {
                 </button>
               )}
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 8 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 210px), 1fr))', gap: 8 }}>
               {TICKMARK_LEGEND.map((tm) => {
                 const isSelected = activeTick === tm.symbol;
                 return (
@@ -474,14 +476,6 @@ export default function WorkpaperVault() {
           </div>
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 980px) {
-          .wp-grid-responsive {
-            grid-template-columns: 1fr !important;
-          }
-        }
-      `}</style>
     </div>
   );
 }

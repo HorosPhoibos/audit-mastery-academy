@@ -214,17 +214,17 @@ export default function BeginnerWalkthroughPage() {
 
         {/* Active Step Content */}
         <div className="grid-2" style={{ gap: 20, alignItems: 'start' }}>
-          <div style={{ display: 'grid', gap: 12 }}>
+          <div style={{ display: 'grid', gap: 12, minWidth: 0 }}>
             <span className="badge badge-cobalt" style={{ width: 'fit-content' }}>{step.tag}</span>
-            <h3 style={{ fontSize: 19, fontWeight: 800, lineHeight: 1.35 }}>{step.title}</h3>
-            <p style={{ fontSize: 14.5, color: 'var(--text-secondary)', lineHeight: 1.75 }}>
+            <h3 style={{ fontSize: 19, fontWeight: 800, lineHeight: 1.35, margin: 0 }}>{step.title}</h3>
+            <p style={{ fontSize: 14.5, color: 'var(--text-secondary)', lineHeight: 1.75, margin: 0 }}>
               {step.summary}
             </p>
             <div style={{ display: 'grid', gap: 9, marginTop: 4 }}>
               {step.bullets.map((b, i) => (
-                <div key={i} style={{ display: 'flex', gap: 9, fontSize: 13.5, lineHeight: 1.6 }}>
+                <div key={i} style={{ display: 'flex', gap: 9, fontSize: 13.5, lineHeight: 1.6, minWidth: 0 }}>
                   <CheckCircle2 size={16} style={{ color: 'var(--accent-emerald)', flexShrink: 0, marginTop: 3 }} />
-                  <span>{b}</span>
+                  <span style={{ minWidth: 0, overflowWrap: 'break-word' }}>{b}</span>
                 </div>
               ))}
             </div>
@@ -234,31 +234,21 @@ export default function BeginnerWalkthroughPage() {
             style={{
               padding: 18,
               borderRadius: 'var(--radius-md)',
-              background: 'var(--bg-surface)',
-              border: '1px solid var(--border-strong)',
+              background: 'var(--bg-subtle)',
+              border: '1px solid var(--border-default)',
+              minWidth: 0,
+              maxWidth: '100%',
             }}
           >
             <div style={{ fontSize: 12.5, fontWeight: 800, color: 'var(--accent-cobalt)', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 6 }}>
-              <Sparkles size={15} /> {step.exampleBox.title}
+              <Sparkles size={15} style={{ flexShrink: 0 }} />
+              <span>{step.exampleBox.title}</span>
             </div>
-            <div style={{ display: 'grid', gap: 8 }}>
+            <div style={{ display: 'grid', gap: 8, minWidth: 0 }}>
               {step.exampleBox.rows.map(([label, val], idx) => (
-                <div
-                  key={idx}
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    gap: 12,
-                    padding: '9px 11px',
-                    borderRadius: 'var(--radius-sm)',
-                    background: 'var(--bg-elevated)',
-                    border: '1px solid var(--border-subtle)',
-                    fontSize: 12.5,
-                    flexWrap: 'wrap',
-                  }}
-                >
-                  <span style={{ fontWeight: 600, color: 'var(--text-secondary)' }}>{label}</span>
-                  <strong className="num" style={{ color: 'var(--text-primary)' }}>{val}</strong>
+                <div key={idx} className="example-kv-row">
+                  <span className="example-kv-label">{label}</span>
+                  <strong className="example-kv-value">{val}</strong>
                 </div>
               ))}
             </div>
@@ -266,7 +256,7 @@ export default function BeginnerWalkthroughPage() {
         </div>
 
         {/* Step Navigation */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 20, paddingTop: 14, borderTop: '1px solid var(--border-subtle)' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginTop: 20, paddingTop: 14, borderTop: '1px solid var(--border-subtle)' }}>
           <button
             type="button"
             className="btn btn-secondary"
@@ -313,10 +303,11 @@ export default function BeginnerWalkthroughPage() {
               style={{
                 padding: 16,
                 borderRadius: 'var(--radius-md)',
-                background: 'var(--bg-surface)',
+                background: 'var(--bg-subtle)',
                 border: '1px solid var(--border-subtle)',
                 display: 'grid',
                 gap: 7,
+                minWidth: 0,
               }}
             >
               <div style={{ fontWeight: 800, fontSize: 14, color: 'var(--accent-cobalt)' }}>{item.seniorSays}</div>

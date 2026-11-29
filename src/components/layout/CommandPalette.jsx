@@ -365,6 +365,8 @@ export default function CommandPalette() {
             background: 'var(--bg-surface)',
             display: 'flex',
             justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: 6,
             fontSize: 11.5,
             color: 'var(--text-muted)',
           }}

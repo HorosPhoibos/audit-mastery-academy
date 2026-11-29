@@ -58,10 +58,7 @@ export default function IndustryPlaybooksPage() {
       </div>
 
       {/* Split Selector + Playbook Detail */}
-      <div
-        style={{ display: 'grid', gridTemplateColumns: 'minmax(245px, 295px) minmax(0, 1fr)', gap: 18, alignItems: 'start' }}
-        className="ind-grid-responsive"
-      >
+      <div className="split-sidebar-layout ind-grid-responsive">
         {/* Left List */}
         <div className="card" style={{ padding: 12, display: 'grid', gap: 6 }}>
           {filtered.map((item) => {
@@ -228,14 +225,6 @@ export default function IndustryPlaybooksPage() {
           </div>
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 960px) {
-          .ind-grid-responsive {
-            grid-template-columns: 1fr !important;
-          }
-        }
-      `}</style>
     </div>
   );
 }

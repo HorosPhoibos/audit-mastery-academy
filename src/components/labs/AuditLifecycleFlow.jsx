@@ -34,19 +34,10 @@ export default function AuditLifecycleFlow({ compact = false }) {
       </div>
 
       {/* Animated SVG Pipeline */}
-      <div
-        style={{
-          background: 'var(--bg-surface)',
-          border: '1px solid var(--border-subtle)',
-          borderRadius: 'var(--radius-md)',
-          padding: '16px 12px',
-          overflowX: 'auto',
-          marginBottom: 18,
-        }}
-      >
+      <div className="svg-scroll-wrap" style={{ marginBottom: 18 }}>
         <svg
           viewBox="0 0 920 138"
-          style={{ width: '100%', minWidth: 680, height: 'auto', display: 'block' }}
+          style={{ width: '100%', minWidth: 580, height: 'auto', display: 'block' }}
           role="img"
           aria-label="Diagram interaktif 5 fase siklus audit dari B sampai F"
         >

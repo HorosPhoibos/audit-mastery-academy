@@ -128,7 +128,7 @@ export default function OpinionDecisionLab() {
                     key={opt.id}
                     type="button"
                     className={`chip ${issueType === opt.id ? 'active' : ''}`}
-                    style={{ textAlign: 'left', padding: '9px 12px' }}
+                    style={{ textAlign: 'left', justifyContent: 'flex-start', padding: '9px 12px', width: '100%' }}
                     onClick={() => setIssueType(opt.id)}
                   >
                     {opt.label}
@@ -166,7 +166,7 @@ export default function OpinionDecisionLab() {
                 <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--text-muted)', marginBottom: 8 }}>
                   2. Apakah Manajemen Mengungkapkan Secara Memadai di CALK?
                 </div>
-                <div style={{ display: 'flex', gap: 8 }}>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   <button
                     type="button"
                     className={`chip ${gcDisclosed === 'yes' ? 'active' : ''}`}
@@ -244,7 +244,7 @@ export default function OpinionDecisionLab() {
               Peristiwa Terjadi Antara 31 Des s.d. Tanggal LAI — Adjusting (Tipe I) vs Non-Adjusting (Tipe II)?
             </h4>
           </div>
-          <div style={{ display: 'flex', gap: 8 }}>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button
               type="button"
               className={`chip ${seConditionExisted === 'yes' ? 'active' : ''}`}

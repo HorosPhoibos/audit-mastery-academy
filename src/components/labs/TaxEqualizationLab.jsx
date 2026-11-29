@@ -121,7 +121,7 @@ export default function TaxEqualizationLab() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, fontWeight: 700, marginBottom: 3, gap: 8 }}>
                   <span>{f.label}</span>
                 </div>
-                <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                   <input
                     type="number"
                     min={f.allowNegative ? undefined : 0}
@@ -132,6 +132,7 @@ export default function TaxEqualizationLab() {
                     }}
                     style={{
                       width: 125,
+                      maxWidth: '100%',
                       padding: '6px 9px',
                       borderRadius: 'var(--radius-sm)',
                       border: '1px solid var(--border-strong)',
@@ -141,7 +142,7 @@ export default function TaxEqualizationLab() {
                       fontSize: 13,
                     }}
                   />
-                  <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>{f.hint}</span>
+                  <span style={{ fontSize: 11.5, color: 'var(--text-muted)', flex: '1 1 160px', minWidth: 0 }}>{f.hint}</span>
                 </div>
               </div>
             ))}
@@ -149,7 +150,7 @@ export default function TaxEqualizationLab() {
 
           {/* Live Calculation Output */}
           <div style={{ display: 'grid', gap: 12 }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 155px), 1fr))', gap: 10 }}>
               <div className="card" style={{ padding: 13 }}>
                 <div style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 700 }}>Laba Fiskal (PKP)</div>
                 <div className="num" style={{ fontSize: 19, fontWeight: 800, color: 'var(--accent-cobalt)' }}>{fmt(fiscalIncome)}</div>
@@ -284,7 +285,7 @@ export default function TaxEqualizationLab() {
                   </span>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 10 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))', gap: 10 }}>
                   <div>
                     <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', display: 'block', marginBottom: 3 }}>
                       Angka Buku Besar / GL (Rp Jt)

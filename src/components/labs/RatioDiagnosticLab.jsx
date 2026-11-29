@@ -179,11 +179,11 @@ export default function RatioDiagnosticLab() {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(135px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 135px), 1fr))',
           gap: 10,
           padding: 14,
           borderRadius: 'var(--radius-md)',
-          background: 'var(--bg-surface)',
+          background: 'var(--bg-subtle)',
           border: '1px solid var(--border-subtle)',
           marginBottom: 18,
         }}
@@ -216,7 +216,7 @@ export default function RatioDiagnosticLab() {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 145px), 1fr))',
           gap: 10,
           marginBottom: 18,
         }}
@@ -283,7 +283,7 @@ export default function RatioDiagnosticLab() {
                 className={`callout callout-${al.severity}`}
                 style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}
               >
-                <div style={{ flex: 1, minWidth: 240 }}>
+                <div style={{ flex: '1 1 220px', minWidth: 0 }}>
                   <div style={{ fontWeight: 800, fontSize: 13.5, display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
                     <AlertTriangle size={15} /> {al.title}
                   </div>

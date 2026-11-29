@@ -11,6 +11,8 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -19,7 +21,16 @@ body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   line-height: 1.6;
+  max-width: 100%;
+  overflow-x: clip;
   transition: background-color 220ms var(--ease-editorial), color 220ms var(--ease-editorial);
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
 }
 
 button,
@@ -52,17 +63,30 @@ a:hover {
   font-family: var(--font-serif);
 }
 
+/* Never force nowrap on .num globally so long numeric labels/phrases wrap inside cards */
 .num {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+td.num,
+th.num,
+.topbar .num,
+.progress-mini-card .num {
   white-space: nowrap;
+  overflow-wrap: normal;
 }
 
 /* App Shell */
 .app-shell {
   display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 100vh;
   background: var(--bg-canvas);
+  overflow-x: clip;
 }
 
 .sidebar {
@@ -240,14 +264,18 @@ a:hover {
   flex: 1;
   margin-left: var(--sidebar-width);
   min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 .topbar {
   position: sticky;
   top: 0;
   z-index: 40;
+  width: 100%;
+  max-width: 100%;
   height: var(--topbar-height);
   background: var(--bg-glass);
   backdrop-filter: blur(14px);
@@ -443,6 +471,14 @@ code {
   border-radius: 4px;
   background: var(--bg-code);
   border: 1px solid var(--border-subtle);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: anywhere;
 }
 
 kbd {
@@ -511,12 +547,20 @@ kbd {
 
 /* Reusable Cards & Grids */
 .card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
   padding: 20px 22px;
   box-shadow: var(--shadow-sm);
+  overflow-wrap: break-word;
+}
+
+.card > * {
   min-width: 0;
+  max-width: 100%;
 }
 
 .card-hover {
@@ -533,18 +577,92 @@ kbd {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .grid-4 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Global Grid & Flex Anti-Blowout Lock */
+.grid-2 > *,
+.grid-3 > *,
+.grid-4 > *,
+.page-container > *,
+.chapter-body,
+.chapter-body > *,
+.chapter-body > * > *,
+.chapter-banner,
+.reveal-card,
+.split-sidebar-layout > *,
+[style*="display: grid"] > *,
+[style*="display:grid"] > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Prevent implicit 'auto' single-column grid blowout on inline display:grid stacks */
+[style*="display: grid"]:not([style*="grid-template-columns"]):not([style*="place-items"]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Reusable 2-Column Split (Sidebar Selector + Detail Playbook / Lead Schedule) */
+.split-sidebar-layout {
+  display: grid;
+  grid-template-columns: minmax(235px, 285px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Structured Key-Value Row (zero border spill at any viewport width) */
+.example-kv-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.example-kv-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+.example-kv-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Badges & Tags */
@@ -557,7 +675,10 @@ kbd {
   padding: 3px 9px;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
-  white-space: nowrap;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.35;
 }
 
 .badge-emerald {
@@ -630,13 +751,30 @@ kbd {
   padding: 16px 18px;
 }
 
-/* Tables */
+/* Tables & Isolated Scroll Wrappers */
 .table-scroll-wrap {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
   background: var(--bg-surface);
+}
+
+.svg-scroll-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border-subtle);
+  padding: 16px 12px;
 }
 
 .audit-table,
@@ -686,24 +824,34 @@ kbd {
   border-radius: var(--radius-md);
   padding: 13px 15px;
   line-height: 1.7;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .journal-line {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 14px;
-  padding: 2px 0;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 3px 0;
+  min-width: 0;
 }
 
 .journal-dr {
   color: var(--accent-cobalt-text);
   font-weight: 600;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .journal-cr {
   color: var(--accent-emerald-text);
   font-weight: 600;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 /* Callout Boxes */
@@ -712,6 +860,10 @@ kbd {
   padding: 14px 16px;
   border: 1px solid var(--border-default);
   margin-top: 12px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .callout-red,
@@ -746,16 +898,20 @@ kbd {
   font-size: 13.5px;
   font-weight: 600;
   border: 1px solid transparent;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
   transition: all 160ms var(--ease-editorial);
 }
 
 .btn-primary {
-  background: var(--accent-emerald);
+  background: var(--btn-emerald-bg);
   color: #ffffff;
 }
 
 .btn-primary:hover {
-  filter: brightness(1.06);
+  filter: brightness(1.08);
   transform: translateY(-1px);
 }
 
@@ -801,6 +957,10 @@ kbd {
   color: var(--text-secondary);
   font-size: 12.5px;
   font-weight: 600;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.35;
   transition: all 150ms ease;
 }
 
@@ -813,9 +973,9 @@ kbd {
 
 .tab-pill.active,
 .chip.active {
-  background: var(--accent-cobalt);
+  background: var(--btn-cobalt-bg);
   color: #ffffff;
-  border-color: var(--accent-cobalt);
+  border-color: var(--btn-cobalt-bg);
 }
 
 /* Glossary Inline Term */
@@ -837,13 +997,13 @@ kbd {
 .flashcard-scene {
   perspective: 1200px;
   width: 100%;
-  min-height: 290px;
+  min-height: 310px;
 }
 
 .flashcard-card {
   position: relative;
   width: 100%;
-  min-height: 290px;
+  min-height: 310px;
   transform-style: preserve-3d;
   transition: transform 520ms var(--ease-editorial);
   cursor: pointer;
@@ -863,11 +1023,12 @@ kbd {
   border: 1px solid var(--border-default);
   background: var(--bg-surface);
   box-shadow: var(--shadow-md);
-  padding: 28px;
+  padding: 24px 22px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  overflow-y: auto;
 }
 
 .flashcard-front {
@@ -965,6 +1126,16 @@ kbd {
 }
 
 /* Responsive */
+@media (max-width: 1220px) {
+  .depth-btn span.depth-sub {
+    display: none;
+  }
+
+  .search-trigger {
+    min-width: 150px;
+  }
+}
+
 @media (max-width: 1024px) {
   .sidebar {
     transform: translateX(-100%);
@@ -999,11 +1170,20 @@ kbd {
   .grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .split-sidebar-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
   .topbar {
     padding: 0 14px;
+    gap: 8px;
+  }
+
+  .topbar-controls {
+    gap: 6px;
   }
 
   .page-content,
@@ -1028,11 +1208,12 @@ kbd {
   .grid-2,
   .grid-3,
   .grid-4 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .depth-btn span.depth-sub {
-    display: none;
+  .depth-btn {
+    padding: 5px 9px;
+    font-size: 11.5px;
   }
 }
 
@@ -1043,7 +1224,13 @@ kbd {
 }
 
 .page-container {
+  width: 100%;
+  max-width: 1100px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 28px 32px 64px;
   container-type: inline-size;
+  container-name: page;
   outline: none;
 }
 
@@ -1056,11 +1243,24 @@ kbd {
   max-width: 72ch;
 }
 
-@container (max-width: 680px) {
+@container page (max-width: 860px) {
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container page (max-width: 780px) {
+  .split-sidebar-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container page (max-width: 720px) {
   .grid-2,
   .grid-3,
   .grid-4 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1234,11 +1434,6 @@ kbd {
 }
 
 /* === CALM READING COMFORT & 5-CHAPTER GUIDED JOURNEY === */
-.page-container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 28px 32px 64px;
-}
 
 /* Hide redundant nested sub-page headers inside ChapterHub so there's ZERO double-title clutter */
 .chapter-body > div > .page-header {
@@ -1348,9 +1543,19 @@ kbd {
   line-height: 1.72;
 }
 
+@media (max-width: 1024px) {
+  .page-container {
+    padding: 22px 20px 56px;
+  }
+}
+
 @media (max-width: 768px) {
   .page-container {
-    padding: 18px 16px 52px;
+    padding: 18px 14px 52px;
+  }
+
+  .card {
+    padding: 16px;
   }
 
   .journey-step-card {

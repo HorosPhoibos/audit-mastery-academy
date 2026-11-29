@@ -55,10 +55,7 @@ export default function AccountProceduresPage() {
       </div>
 
       {/* 2-Column Playbook Layout */}
-      <div
-        style={{ display: 'grid', gridTemplateColumns: 'minmax(240px, 290px) minmax(0, 1fr)', gap: 18, alignItems: 'start' }}
-        className="acc-grid-responsive"
-      >
+      <div className="split-sidebar-layout acc-grid-responsive">
         {/* Account Selector List */}
         <div className="card" style={{ padding: 12, display: 'grid', gap: 5 }}>
           {filteredAccounts.map((a) => {
@@ -124,13 +121,13 @@ export default function AccountProceduresPage() {
                     ({account.english})
                   </span>
                 </h2>
-                <div style={{ fontSize: 12, fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', marginTop: 6, display: 'grid', gap: 2 }}>
+                <div style={{ fontSize: 12, fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', marginTop: 6, display: 'grid', gap: 2, overflowWrap: 'anywhere' }}>
                   <span>📂 PBC: {account.pbcFolder}</span>
                   <span>🗂 Auditor: {account.auditorFolder}</span>
                 </div>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'flex-end' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
                 <MasterySignOff itemId={`acc-${account.id}`} label={`Kuasai ${account.kkpIndex}`} />
                 {hasLiveWp && (
                   <button
@@ -313,14 +310,6 @@ export default function AccountProceduresPage() {
           </div>
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 960px) {
-          .acc-grid-responsive {
-            grid-template-columns: 1fr !important;
-          }
-        }
-      `}</style>
     </div>
   );
 }

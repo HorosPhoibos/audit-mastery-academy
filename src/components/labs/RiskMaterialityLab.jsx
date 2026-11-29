@@ -132,7 +132,7 @@ export default function RiskMaterialityLab() {
             ))}
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginBottom: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 110px), 1fr))', gap: 8, marginBottom: 12 }}>
             <div>
               <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', display: 'block', marginBottom: 4 }}>
                 PBT (Rp Juta)
@@ -195,7 +195,7 @@ export default function RiskMaterialityLab() {
             </div>
           </div>
 
-          <div style={{ display: 'flex', gap: 6, marginBottom: 12 }}>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 12 }}>
             {[
               { id: 'pbt', label: 'Benchmark: PBT (5%)' },
               { id: 'rev', label: 'Revenue (0.5–1%)' },
@@ -205,7 +205,7 @@ export default function RiskMaterialityLab() {
                 key={b.id}
                 type="button"
                 className={`chip ${benchmark === b.id ? 'active' : ''}`}
-                style={{ flex: 1, fontSize: 11.5 }}
+                style={{ flex: '1 1 115px', fontSize: 11.5 }}
                 onClick={() => {
                   setBenchmark(b.id);
                   setOmPct(b.id === 'pbt' ? 5 : 1);
@@ -326,7 +326,7 @@ export default function RiskMaterialityLab() {
 
           {/* Animated Semicircular SVG Gauge */}
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 8 }}>
-            <svg viewBox="0 0 240 132" style={{ width: 240, height: 132 }}>
+            <svg viewBox="0 0 240 132" style={{ width: '100%', maxWidth: 240, height: 'auto' }}>
               <path d="M 24 112 A 96 96 0 0 1 216 112" fill="none" stroke="var(--border-subtle)" strokeWidth="16" strokeLinecap="round" />
               <path d="M 24 112 A 96 96 0 0 1 88 21" fill="none" stroke="var(--accent-crimson)" strokeWidth="16" strokeLinecap="round" opacity="0.85" />
               <path d="M 92 20 A 96 96 0 0 1 152 21" fill="none" stroke="var(--accent-gold)" strokeWidth="16" opacity="0.85" />
@@ -358,8 +358,9 @@ export default function RiskMaterialityLab() {
               fontSize: 12,
               padding: '6px 10px',
               borderRadius: 'var(--radius-sm)',
-              background: 'var(--bg-surface)',
+              background: 'var(--bg-subtle)',
               marginBottom: 14,
+              overflowWrap: 'anywhere',
             }}
           >
             DR = AR ({ar}%) ÷ [ IR ({ir}%) × CR ({cr}%) ] = <strong>{drPct}%</strong> (RMM = {Math.round(rmm * 100)}%)
@@ -395,7 +396,7 @@ export default function RiskMaterialityLab() {
               <span>Visualisasi Beban Sampel Substantif (D1.B)</span>
               <span className="num" style={{ color: nteStrategy.color }}>{sampleCount} / 60 sampel</span>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(15, 1fr)', gap: 5 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(15, minmax(0, 1fr))', gap: 5 }}>
               {Array.from({ length: 60 }).map((_, idx) => (
                 <div
                   key={idx}

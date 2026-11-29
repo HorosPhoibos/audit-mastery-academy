@@ -30,7 +30,7 @@ export default function LabsHubPage() {
       </div>
 
       {/* 5 Lab Selector Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 12 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: 12 }}>
         {LAB_TABS.map((t) => {
           const Icon = t.icon;
           const active = activeLab === t.id;

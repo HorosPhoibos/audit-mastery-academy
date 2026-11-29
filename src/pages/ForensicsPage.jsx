@@ -204,7 +204,7 @@ export default function ForensicsPage() {
                     gap: 8,
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 8 }}>
                     <strong style={{ fontSize: 15 }}>{sc.company}</strong>
                     <span className="badge badge-crimson" style={{ flexShrink: 0 }}>{sc.impact}</span>
                   </div>

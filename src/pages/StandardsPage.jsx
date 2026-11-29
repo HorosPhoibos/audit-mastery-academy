@@ -83,8 +83,10 @@ export default function StandardsPage() {
             borderRadius: 'var(--radius-sm)',
             border: '1px solid var(--border-strong)',
             background: 'var(--bg-elevated)',
-            minWidth: 280,
-            flex: '0 1 360px',
+            minWidth: 0,
+            width: '100%',
+            maxWidth: 360,
+            flex: '1 1 220px',
           }}
         >
           <Search size={15} style={{ color: 'var(--text-muted)' }} />

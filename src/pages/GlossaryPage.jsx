@@ -45,7 +45,7 @@ export default function GlossaryPage() {
 
       {/* Mode Tabs */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button
             type="button"
             className={`btn ${tab === 'glossary' ? 'btn-primary' : 'btn-secondary'}`}
@@ -72,8 +72,10 @@ export default function GlossaryPage() {
               borderRadius: 'var(--radius-sm)',
               border: '1px solid var(--border-strong)',
               background: 'var(--bg-elevated)',
-              minWidth: 260,
-              flex: '0 1 340px',
+              minWidth: 0,
+              width: '100%',
+              maxWidth: 340,
+              flex: '1 1 220px',
             }}
           >
             <Search size={15} style={{ color: 'var(--text-muted)' }} />
@@ -128,7 +130,7 @@ export default function GlossaryPage() {
                     boxShadow: highlighted ? '0 0 0 3px var(--accent-cobalt-soft)' : undefined,
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, marginBottom: 6 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
                     <div>
                       <h3 style={{ fontSize: 15.5, fontWeight: 800 }}>{g.term}</h3>
                       <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{g.indo}</div>
@@ -191,7 +193,7 @@ export default function GlossaryPage() {
                     gap: 5,
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
                     <strong style={{ fontSize: 14.5 }}>{yt.name}</strong>
                     <span className="badge badge-cobalt">{yt.level}</span>
                   </div>
@@ -228,7 +230,7 @@ export default function GlossaryPage() {
                     gap: 5,
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
                     <strong style={{ fontSize: 14.5, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                       {cm.name} <ExternalLink size={12} />
                     </strong>
@@ -267,7 +269,7 @@ export default function GlossaryPage() {
                     flexWrap: 'wrap',
                   }}
                 >
-                  <div style={{ flex: 1, minWidth: 240 }}>
+                  <div style={{ flex: '1 1 220px', minWidth: 0 }}>
                     <div style={{ fontWeight: 800, fontSize: 14, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                       {pdf.title} <ExternalLink size={13} style={{ color: 'var(--accent-cobalt)' }} />
                     </div>
