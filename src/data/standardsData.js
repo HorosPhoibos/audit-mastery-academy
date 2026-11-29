@@ -228,3 +228,127 @@ export const KIESO_ACCOUNTING_BRIDGE = [
     formula: 'Metode Tidak Langsung: Laba Bersih + Non-Cash (Depresiasi/Amortisasi/CKPN) − Kenaikan Aset Lancar (AR/Inv) + Kenaikan Liabilitas Lancar (AP/Akrual) = Operating Cash Flow (OCF).',
   },
 ];
+
+// Kamus Tambahan Standar Khusus (SA 800-an, SPR, SJT, SPA, ISSA, PSAK Industri, & Peraturan Pajak Indonesia)
+const EXTRA_STANDARDS = [
+  { code: 'SA 800', group: 'Standar Audit Khusus (IAPI)', title: 'Pertimbangan Khusus — Audit atas LK yang Disusun Sesuai Kerangka Bertujuan Khusus', focus: 'Digunakan untuk audit LK berbasis kas, basis pajak, atau ketentuan kontrak/regulator tertentu.' },
+  { code: 'SA 805', group: 'Standar Audit Khusus (IAPI)', title: 'Pertimbangan Khusus — Audit atas LK Tunggal & Unsur/Akun/Pos Tertentu', focus: 'Audit atas 1 akun/unsur spesifik saja (misal Audit Piutang, Audit Royalti, atau Audit Penjualan gerai).' },
+  { code: 'SA 810', group: 'Standar Audit Khusus (IAPI)', title: 'Perikatan untuk Melaporkan Ikhtisar Laporan Keuangan', focus: 'Pelaporan atas Laporan Keuangan ringkasan yang diturunkan dari LK auditan penuh.' },
+  { code: 'SPR 2400', group: 'Standar Perikatan Reviu (ISRE 2400)', title: 'Perikatan untuk Reviu atas Laporan Keuangan Historis', focus: 'Memberikan Limited Assurance (kesimpulan negatif) berbasis Inquiry & Prosedur Analitis (tanpa konfirmasi/opname kecuali ada red flag).' },
+  { code: 'SPR 2410', group: 'Standar Perikatan Reviu (ISRE 2410)', title: 'Reviu atas Informasi Keuangan Interim oleh Auditor Independen Entitas', focus: 'Reviu LK kuartalan/semesteran emiten OJK oleh KAP yang juga mengaudit LK tahunannya.' },
+  { code: 'SJT 4400', group: 'Standar Jasa Terkait (ISRS 4400)', title: 'Perikatan Prosedur yang Disepakati (Agreed-Upon Procedures / AUP)', focus: 'Non-Assurance! Auditor TIDAK memberi opini, hanya melaporkan Temuan Faktual atas prosedur yang disepakati (IPO, KPPK, Covenant, Royalti).' },
+  { code: 'SJT 4410', group: 'Standar Jasa Terkait (ISRS 4410)', title: 'Perikatan Kompilasi (Accounting & Compilation Services)', focus: 'Non-Assurance! Membantu manajemen menyusun LK sesuai SAK tanpa memverifikasi bukti (dilarang bagi Emiten/PIE yang diaudit KAP sama).' },
+  { code: 'SPA 3000', group: 'Standar Perikatan Asurans (ISAE 3000)', title: 'Perikatan Asurans Selain Audit atau Reviu atas Informasi Keuangan Historis', focus: 'Payung standar untuk asurans kepatuhan (KPPK/OJK), kontrol internal, dan laporan non-keuangan.' },
+  { code: 'SPA 3402', group: 'Standar Perikatan Asurans (ISAE 3402)', title: 'Laporan Asurans atas Pengendalian pada Organisasi Jasa (SOC 1)', focus: 'Evaluasi desain (Type 1) dan efektivitas operasi ≥6 bulan (Type 2) kontrol IT/payroll vendor cloud/bank kustodian.' },
+  { code: 'ISSA 5000', group: 'Standar Asurans Keberlanjutan (IAASB)', title: 'General Requirements for Sustainability Assurance Engagements (ESG)', focus: 'Standar global asurans atas Laporan Keberlanjutan / Emisi GHG (selaras PSPK 1 & PSPK 2 IAI).' },
+  { code: 'SPM 1', group: 'Manajemen Mutu KAP (ISQM 1)', title: 'Sistem Manajemen Mutu KAP', focus: 'Wajib diterapkan KAP untuk mengelola mutu perikatan, deklarasi independensi (B4/B9), konsultasi teknis, dan arsip KKP.' },
+  { code: 'SPM 2', group: 'Manajemen Mutu KAP (ISQM 2)', title: 'Penelaahan Mutu Perikatan (EQCR)', focus: 'Review objektif oleh Engagement Quality Reviewer independen sebelum Partner menandatangani LAI emiten/risiko tinggi (E4).' },
+  { code: 'KEPAP', group: 'Kode Etik Profesi (IESBA / IAPI)', title: 'Kode Etik Profesi Akuntan Publik', focus: '5 Prinsip Etika (Integritas, Objektivitas, Kompetensi, Kerahasiaan, Perilaku Profesional) & 5 Ancaman Independensi.' },
+  { code: 'PSAK 106', group: 'SAK Online IAI (ex PSAK 64 / IFRS 6)', title: 'Eksplorasi dan Evaluasi Sumber Daya Mineral', focus: 'Pengakuan, kapitalisasi, dan uji penurunan nilai biaya eksplorasi & evaluasi pada perusahaan pertambangan.' },
+  { code: 'PSAK 228', group: 'SAK Online IAI (ex PSAK 15 / IAS 28)', title: 'Investasi pada Entitas Asosiasi dan Ventura Bersama', focus: 'Metode Ekuitas untuk kepemilikan 20%–50% (pengaruh signifikan); dividen diterima mengurangi nilai investasi, bukan pendapatan!' },
+  { code: 'PSAK 241', group: 'SAK Online IAI (ex PSAK 69 / IAS 41)', title: 'Agrikultur (Aset Biologis)', focus: 'Pengukuran Aset Biologis (misal Tandan Buah Segar di pohon) pada Nilai Wajar dikurangi Biaya untuk Menjual; berbeda dengan Bearer Plants (PSAK 216).' },
+  { code: 'ISAK 120', group: 'Interpretasi SAK (ex ISAK 29 / IFRIC 20)', title: 'Biaya Pengupasan Lapisan Tanah dalam Tahap Produksi pada Tambang Terbuka', focus: 'Mengatur kapan biaya stripping (overburden removal) di tambang terbuka boleh dikapitalisasi sebagai Stripping Activity Asset.' },
+  { code: 'PMK 172/2023', group: 'Peraturan Pajak Indonesia (Transfer Pricing)', title: 'Penerapan Prinsip Kewajaran dan Kelaziman Usaha (PKKU / ALP)', focus: 'Mencabut PMK 213/2016: mengatur ambang wajib Master File, Local File, CbCR, 5 metode TP OECD, Benefit Test, serta Secondary Adjustment (Deemed Dividend!).' },
+  { code: 'PMK 169/2015', group: 'Peraturan Pajak Indonesia (Thin Capitalization)', title: 'Penentuan Besarnya Perbandingan antara Utang dan Modal (DER 4:1)', focus: 'Batas maksimal rasio Utang : Modal untuk pembebanan biaya bunga secara fiskal adalah 4:1; kelebihan bunga menjadi koreksi fiskal positif!' },
+  { code: 'PMK 66/2023', group: 'Peraturan Pajak Indonesia (Natura / Kenikmatan)', title: 'Perlakuan Pajak Penghasilan atas Penggantian atau Imbalan dalam Bentuk Natura', focus: 'Mengatur fasilitas natura/kenikmatan karyawan mana yang boleh jadi biaya fiskal (deductible) dan mana yang jadi objek PPh 21 karyawan.' },
+  { code: 'PMK 72/2023', group: 'Peraturan Pajak Indonesia (Penyusutan Fiskal)', title: 'Penyusutan Harta Berwujud dan/atau Amortisasi Harta Takberwujud', focus: 'Mengatur pengelompokan masa manfaat fiskal (Kelompok 1–4 & Bangunan 20 thn) serta opsi penyusutan bangunan permanen >20 thn sesuai umur komersial.' },
+  { code: 'PMK 168/2023', group: 'Peraturan Pajak Indonesia (PPh 21 TER)', title: 'Petunjuk Pelaksanaan Pemotongan Pajak PPh Pasal 21 (Skema Tarif Efektif Rata-Rata)', focus: 'Pemotongan PPh 21 masa Jan–Nov menggunakan tabel TER (A/B/C), lalu dihitung ulang dengan tarif progresif Pasal 17 pada masa Desember!' },
+  { code: 'PP 35/2021', group: 'Peraturan Ketenagakerjaan (UU Cipta Kerja)', title: 'PKWT, Alih Daya, Waktu Kerja, & Pemutusan Hubungan Kerja (Pesangon)', focus: 'Dasar hukum formula pesangon, UPMK, & Uang Kompensasi PKWT yang menjadi patokan minimum perhitungan aktuaris PSAK 219 (D1.S).' },
+  { code: 'PP 9/2022', group: 'Peraturan Pajak Indonesia (Jasa Konstruksi)', title: 'Perubahan Tarif PPh Final Pasal 4(2) atas Penghasilan Jasa Konstruksi', focus: 'Tarif PPh Final Konstruksi: 1,75% (kecil), 2,65% (menengah/besar), 4% (tanpa SBU!), 3,5% (konsultansi bersertifikat).' },
+  { code: 'UU HPP', group: 'UU No. 7 Tahun 2021 (Harmonisasi Peraturan Perpajakan)', title: 'Undang-Undang Harmonisasi Peraturan Perpajakan', focus: 'Menetapkan tarif PPh Badan 22%, tarif PPN 11% (naik bertahap), lapisan PPh OP 5%–35%, & pengaturan natura.' },
+  { code: 'UU HKPD', group: 'UU No. 1 Tahun 2022 (Pajak Daerah)', title: 'Hubungan Keuangan antara Pemerintah Pusat dan Daerah (PB1 / PBJT)', focus: 'Dasar hukum Pajak Barang dan Jasa Tertentu (PBJT / PB1 Restoran & Hotel) tarif maksimal 10% — disetor ke Pemda, bukan PPN DJP!' },
+  { code: 'COSO', group: 'Kerangka Pengendalian Internal Global', title: 'COSO Internal Control — Integrated Framework', focus: '5 Komponen Pengendalian Internal (Control Environment, Risk Assessment, Control Activities, Info & Comm, Monitoring) yang dinilai di SA 315.' },
+  { code: 'SOX 404', group: 'Regulasi Emiten AS (PCAOB AS 2201)', title: 'Sarbanes-Oxley Act Section 404 — Internal Control over Financial Reporting (ICFR)', focus: 'Mewajibkan manajemen & auditor emiten AS menilai serta menerbitkan opini atas efektivitas Pengendalian Internal (ICFR / ITGC).' },
+];
+
+function buildStandardsLookup() {
+  const map = {};
+  const add = (key, entry) => {
+    map[key.toUpperCase().replace(/\s+/g, ' ').trim()] = entry;
+  };
+
+  SA_GROUPS.forEach((g) => {
+    g.items.forEach((item) => {
+      const m = item.code.match(/^(SA\s+\d{3}|SPM\s+\d|KEPAP)/i);
+      const baseCode = m ? m[1].toUpperCase() : item.code.toUpperCase();
+      add(baseCode, {
+        code: item.code,
+        group: g.group,
+        title: item.title,
+        focus: item.focus,
+        tab: 'sa',
+      });
+    });
+  });
+
+  PSAK_KEY_AUDIT.forEach((p) => {
+    const entry = {
+      code: p.psak,
+      meta: `ex ${p.old} · ${p.ifrs}`,
+      group: 'SAK Online IAI (PSAK 2024+)',
+      title: p.title,
+      focus: p.auditFocus,
+      tab: 'sak',
+    };
+    add(p.psak, entry);
+    if (p.ifrs && /^(IFRS|IAS)\s+\d+/i.test(p.ifrs)) {
+      add(p.ifrs, entry);
+    }
+  });
+
+  SAK_UPCOMING_AND_ISAK.upcoming.forEach((u) => {
+    const m = u.code.match(/^(PSAK\s+\d{3})/i);
+    if (m) {
+      add(m[1], {
+        code: u.code,
+        group: 'SAK Belum Efektif (IAI)',
+        title: u.title,
+        focus: 'Standar baru IAI yang telah disahkan namun belum berlaku efektif penuh — pantau dampaknya untuk tahun mendatang.',
+        tab: 'sak',
+      });
+    }
+  });
+
+  SAK_UPCOMING_AND_ISAK.keyIsak.forEach((k) => {
+    add(k.code, {
+      code: k.code,
+      group: 'Interpretasi SAK (ISAK · IAI)',
+      title: k.title.split('(')[0].trim(),
+      focus: k.title,
+      tab: 'sak',
+    });
+  });
+
+  EXTRA_STANDARDS.forEach((e) => {
+    add(e.code, {
+      ...e,
+      tab: /^(PSAK|ISAK)/i.test(e.code) ? 'sak' : 'sa',
+    });
+  });
+
+  return map;
+}
+
+export const STANDARDS_LOOKUP = buildStandardsLookup();
+
+// Ekstrak seluruh kode standar valid dari sebuah teks (misal "SA 210 · SA 220" atau "PSAK 201 Par. 74–75")
+const STANDARD_REGEX =
+  /\b(SA\s*\d{3}|PSAK\s*\d{3}|ISAK\s*\d{3}|SPR\s*\d{4}|SJT\s*\d{4}|SPA\s*\d{4}|ISSA\s*\d{4}|SPM\s*[12]|KEPAP|PMK\s*\d+\/\d{4}|PP\s*\d+\/\d{4}|UU\s*HPP|UU\s*HKPD|SOX\s*404|COSO|IFRS\s*\d+|IAS\s*\d+)\b/gi;
+
+export function extractStandardsFromText(text) {
+  if (!text || typeof text !== 'string') return [];
+  const matches = text.match(STANDARD_REGEX);
+  if (!matches) return [];
+  const seen = new Set();
+  const found = [];
+  for (const raw of matches) {
+    const norm = raw.toUpperCase().replace(/\s+/g, ' ').replace(/^(SA|PSAK|ISAK|SPR|SJT|SPA|ISSA|SPM|PMK|PP|IFRS|IAS)(\d)/, '$1 $2');
+    if (seen.has(norm)) continue;
+    const entry = STANDARDS_LOOKUP[norm];
+    if (entry) {
+      seen.add(norm);
+      found.push(entry);
+    }
+  }
+  return found.slice(0, 4);
+}

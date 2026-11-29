@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { Scale, Search, BookOpen, Sparkles, GraduationCap } from 'lucide-react';
 import {
   SA_GROUPS,
@@ -7,10 +7,10 @@ import {
   SAK_UPCOMING_AND_ISAK,
   KIESO_ACCOUNTING_BRIDGE,
 } from '../data/standardsData';
+import { useApp } from '../context/AppContext';
 
 export default function StandardsPage() {
-  const [tab, setTab] = useState('sak'); // 'sak' | 'sa'
-  const [query, setQuery] = useState('');
+  const { standardsTab: tab, setStandardsTab: setTab, standardsQuery: query, setStandardsQuery: setQuery } = useApp();
 
   const q = query.trim().toLowerCase();
 

@@ -43,6 +43,8 @@ export function AppProvider({ children }) {
   const [selectedAccountId, setSelectedAccountId] = useState('kas-bank');
   const [selectedWorkpaperId, setSelectedWorkpaperId] = useState('D1.Q');
   const [selectedGlossaryId, setSelectedGlossaryId] = useState(null);
+  const [standardsQuery, setStandardsQuery] = useState('');
+  const [standardsTab, setStandardsTab] = useState('sak');
   const [searchOpen, setSearchOpen] = useState(false);
   const [progressOpen, setProgressOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -123,6 +125,8 @@ export function AppProvider({ children }) {
       if (options.accountId) setSelectedAccountId(options.accountId);
       if (options.workpaperId) setSelectedWorkpaperId(options.workpaperId);
       if (options.glossaryId !== undefined) setSelectedGlossaryId(options.glossaryId);
+      if (options.standardsQuery !== undefined) setStandardsQuery(options.standardsQuery);
+      if (options.standardsTab) setStandardsTab(options.standardsTab);
       setMobileMenuOpen(false);
       setSearchOpen(false);
     };
@@ -162,6 +166,10 @@ export function AppProvider({ children }) {
         setSelectedWorkpaperId,
         selectedGlossaryId,
         setSelectedGlossaryId,
+        standardsQuery,
+        setStandardsQuery,
+        standardsTab,
+        setStandardsTab,
         searchOpen,
         setSearchOpen,
         progressOpen,

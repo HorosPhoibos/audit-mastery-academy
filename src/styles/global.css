@@ -1179,3 +1179,56 @@ kbd {
     animation: none;
   }
 }
+
+/* === GLOBAL STANDARD HOVERCARD (SA 210, PSAK 115, ISAK 123, PMK 172/2023...) === */
+[data-std-ready='true'] {
+  cursor: help;
+  text-decoration: underline dotted var(--accent-cobalt);
+  text-underline-offset: 2px;
+}
+
+.std-hovercard {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--accent-cobalt);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 13px 15px 11px;
+  color: var(--text-primary);
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  .std-hovercard {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .std-hovercard {
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+.std-hovercard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.std-hovercard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}

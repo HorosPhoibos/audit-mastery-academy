@@ -4,6 +4,7 @@ import Sidebar from './components/layout/Sidebar';
 import TopBar from './components/layout/TopBar';
 import CommandPalette from './components/layout/CommandPalette';
 import ProgressDrawer from './components/ui/ProgressDrawer';
+import GlobalStandardHovercard from './components/ui/GlobalStandardHovercard';
 
 import DashboardPage from './pages/DashboardPage';
 import BeginnerWalkthroughPage from './pages/BeginnerWalkthroughPage';
@@ -89,6 +90,7 @@ function AppShell() {
       </div>
       <CommandPalette />
       <ProgressDrawer />
+      <GlobalStandardHovercard />
     </div>
   );
 }
