@@ -5,6 +5,7 @@ import {
   GitBranch,
   BookOpenCheck,
   Building2,
+  Briefcase,
   FolderKanban,
   FlaskConical,
   Scale,
@@ -17,7 +18,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
-export const TOTAL_TRACKABLE = 47;
+export const TOTAL_TRACKABLE = 48;
 
 export function getAuditorRank(count) {
   if (count >= 40) return 'Signing Partner CPA';
@@ -42,6 +43,7 @@ export const NAV_GROUPS = [
     items: [
       { id: 'accounts', label: 'Prosedur per Akun', icon: BookOpenCheck, badge: '18 Area' },
       { id: 'industries', label: 'Audit per Industri', icon: Building2, badge: '12 Ind.' },
+      { id: 'other-services', label: 'Jasa Lain, Big 4 & OCI', icon: Briefcase, badge: 'FDD/AUP' },
       { id: 'workpapers', label: 'KAP Workpaper Vault', icon: FolderKanban, badge: 'KKP' },
       { id: 'ta-guide', label: 'Survival Guide TA Yr-1', icon: FileCheck2, badge: 'Field' },
     ],

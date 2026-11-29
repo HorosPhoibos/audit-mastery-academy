@@ -18,6 +18,7 @@ import { SAMPLE_WORKPAPERS } from '../../data/workpaperData';
 import { SYLLABUS_MODULES } from '../../data/syllabusData';
 import { FINANCIAL_SHENANIGANS, AUDIT_SCANDALS_LESSAMBO } from '../../data/forensicsData';
 import { INDUSTRY_PLAYBOOKS } from '../../data/industryData';
+import { KAP_SERVICES_MATRIX, OCI_MASTER_MATRIX } from '../../data/otherServicesData';
 
 export default function CommandPalette() {
   const { searchOpen, setSearchOpen, navigate } = useApp();
@@ -136,6 +137,32 @@ export default function CommandPalette() {
         keywords: `${ind.name} ${ind.badge} ${ind.notApplicableAccounts.join(' ')} ${ind.specialStandards.join(' ')} ${ind.topRisks.join(' ')}`,
         icon: Compass,
         action: () => navigate('industries'),
+      });
+    });
+
+    KAP_SERVICES_MATRIX.forEach((srv) => {
+      items.push({
+        id: `srv-${srv.id}`,
+        type: 'Jasa Lain KAP & Big 4',
+        code: srv.code,
+        title: srv.name,
+        sub: `${srv.assurance} · ${srv.output}`,
+        keywords: `${srv.code} ${srv.name} ${srv.assurance} ${srv.procedures} ${srv.bestFor} ${srv.trap} Big 4 PwC Deloitte EY KPMG`,
+        icon: Compass,
+        action: () => navigate('other-services'),
+      });
+    });
+
+    OCI_MASTER_MATRIX.forEach((o, idx) => {
+      items.push({
+        id: `oci-${idx}`,
+        type: 'Matriks OCI',
+        code: o.psak,
+        title: `OCI · ${o.item}`,
+        sub: o.recycle,
+        keywords: `OCI ${o.item} ${o.psak} ${o.recycle} ${o.kkp} ${o.taxRule}`,
+        icon: Scale,
+        action: () => navigate('other-services'),
       });
     });
 

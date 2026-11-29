@@ -9,6 +9,7 @@ const PAGE_LABELS = {
   syllabus: 'Silabus Top-10 Universitas & CPA',
   accounts: 'Prosedur Audit per Akun (18 Area)',
   industries: 'Panduan Audit 12 Industri Utama',
+  'other-services': 'Jasa Lain KAP (AUP, FDD, KPPK), Benchmark Big 4 & OCI',
   workpapers: 'KAP Workpaper Vault',
   'ta-guide': 'Technical Assistant Survival Guide',
   labs: 'Interactive Audit Labs (5 Simulator)',

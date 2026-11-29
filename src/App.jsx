@@ -11,6 +11,7 @@ import LifecyclePage from './pages/LifecyclePage';
 import SyllabusPage from './pages/SyllabusPage';
 import AccountProceduresPage from './pages/AccountProceduresPage';
 import IndustryPlaybooksPage from './pages/IndustryPlaybooksPage';
+import OtherServicesBig4Page from './pages/OtherServicesBig4Page';
 import WorkpaperVaultPage from './pages/WorkpaperVaultPage';
 import TaSurvivalGuidePage from './pages/TaSurvivalGuidePage';
 import LabsHubPage from './pages/LabsHubPage';
@@ -36,6 +37,8 @@ function AppShell() {
         return <AccountProceduresPage />;
       case 'industries':
         return <IndustryPlaybooksPage />;
+      case 'other-services':
+        return <OtherServicesBig4Page />;
       case 'workpapers':
         return <WorkpaperVaultPage />;
       case 'ta-guide':

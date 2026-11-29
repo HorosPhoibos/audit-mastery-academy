@@ -81,16 +81,26 @@ export default function ProgressDrawer() {
       })),
     },
     {
-      title: 'Forensik, Shenanigans & Negosiasi (4 Pilar)',
+      title: 'Forensik, Shenanigans, Jasa Lain & Big 4 (5 Pilar)',
       page: 'forensics',
-      items: FORENSIC_PILLARS.map((f) => ({
-        id: f.id,
-        label: f.label,
-        onGo: () => {
-          setProgressOpen(false);
-          navigate('forensics');
+      items: [
+        ...FORENSIC_PILLARS.map((f) => ({
+          id: f.id,
+          label: f.label,
+          onGo: () => {
+            setProgressOpen(false);
+            navigate('forensics');
+          },
+        })),
+        {
+          id: 'services-big4-oci',
+          label: 'Jasa Lain KAP (AUP/FDD/KPPK), Benchmark Big 4 & OCI',
+          onGo: () => {
+            setProgressOpen(false);
+            navigate('other-services');
+          },
         },
-      })),
+      ],
     },
   ];
 
