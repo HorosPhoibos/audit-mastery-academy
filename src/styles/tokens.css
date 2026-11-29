@@ -1,0 +1,110 @@
+/* AuditMastery Academy — Editorial Financial-Academic Design Tokens */
+:root,
+[data-theme='light'] {
+  --bg-canvas: #f8f7f4;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1efea;
+  --bg-sidebar: #f4f2ec;
+  --bg-code: #f3f4f6;
+  --bg-glass: rgba(248, 247, 244, 0.88);
+  --bg-elevated: #ffffff;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-inverse: #f8fafc;
+
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-default: rgba(15, 23, 42, 0.13);
+  --border-strong: rgba(15, 23, 42, 0.24);
+
+  --accent-emerald: #059669;
+  --accent-emerald-text: #047857;
+  --accent-emerald-soft: rgba(5, 150, 105, 0.1);
+  --accent-emerald-border: rgba(5, 150, 105, 0.28);
+
+  --accent-gold: #d97706;
+  --accent-gold-text: #b45309;
+  --accent-gold-soft: rgba(217, 119, 6, 0.11);
+  --accent-gold-border: rgba(217, 119, 6, 0.3);
+
+  --accent-crimson: #dc2626;
+  --accent-crimson-text: #b91c1c;
+  --accent-crimson-soft: rgba(220, 38, 38, 0.09);
+  --accent-crimson-border: rgba(220, 38, 38, 0.28);
+
+  --accent-cobalt: #2563eb;
+  --accent-cobalt-text: #1d4ed8;
+  --accent-cobalt-soft: rgba(37, 99, 235, 0.09);
+  --accent-cobalt-border: rgba(37, 99, 235, 0.28);
+
+  --accent-violet: #7c3aed;
+  --accent-violet-text: #6d28d9;
+  --accent-violet-soft: rgba(124, 58, 237, 0.09);
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 20px 44px -10px rgba(15, 23, 42, 0.16);
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --sidebar-width: 276px;
+  --topbar-height: 62px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 9999px;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme='dark'] {
+  --bg-canvas: #0b1120;
+  --bg-surface: #111827;
+  --bg-subtle: #162033;
+  --bg-sidebar: #0d1424;
+  --bg-code: #0d1526;
+  --bg-glass: rgba(11, 17, 32, 0.86);
+  --bg-elevated: #172136;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-inverse: #0b1120;
+
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --border-default: rgba(148, 163, 184, 0.2);
+  --border-strong: rgba(148, 163, 184, 0.34);
+
+  --accent-emerald: #10b981;
+  --accent-emerald-text: #34d399;
+  --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+  --accent-emerald-border: rgba(16, 185, 129, 0.32);
+
+  --accent-gold: #f59e0b;
+  --accent-gold-text: #fbbf24;
+  --accent-gold-soft: rgba(245, 158, 11, 0.14);
+  --accent-gold-border: rgba(245, 158, 11, 0.32);
+
+  --accent-crimson: #f87171;
+  --accent-crimson-text: #fca5a5;
+  --accent-crimson-soft: rgba(248, 113, 113, 0.14);
+  --accent-crimson-border: rgba(248, 113, 113, 0.32);
+
+  --accent-cobalt: #60a5fa;
+  --accent-cobalt-text: #93c5fd;
+  --accent-cobalt-soft: rgba(96, 165, 250, 0.14);
+  --accent-cobalt-border: rgba(96, 165, 250, 0.32);
+
+  --accent-violet: #a78bfa;
+  --accent-violet-text: #c4b5fd;
+  --accent-violet-soft: rgba(167, 139, 250, 0.14);
+
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-lg: 0 24px 56px -12px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
