@@ -25,9 +25,9 @@ const LEARNING_STEPS = [
   {
     id: 'ch2',
     num: '02',
-    title: 'Bab 2 · Prosedur Audit 18 Akun & Contoh Kertas Kerja (KKP)',
-    desc: 'Panduan langkah demi langkah untuk setiap akun: Kas, Piutang, Stok, Aset Tetap, Utang/SURL, Pinjaman Bank (Covenant), Pajak, Imbalan Kerja, Konsolidasi, Transfer Pricing + contoh Excel KKP interaktif.',
-    tags: 'Referensi Harian Klien · 18 Akun',
+    title: 'Bab 2 · Prosedur 18 Akun, KKP, Rumus Excel & Generator Surat',
+    desc: 'Panduan langkah demi langkah 18 akun (Kas, Piutang, Stok, Utang/SURL, Pinjaman Bank, Pajak, Konsolidasi, Transfer Pricing), contoh Excel KKP, 6 rumus Excel audit siap copy, & generator surat konfirmasi!',
+    tags: 'Referensi Harian Klien · 18 Akun + Excel',
     icon: BookOpenCheck,
   },
   {
@@ -41,9 +41,9 @@ const LEARNING_STEPS = [
   {
     id: 'ch4',
     num: '04',
-    title: 'Bab 4 · Lab Simulasi Interaktif, Fraud & Hadapi Klien',
-    desc: 'Praktik langsung 5 simulator (Vouching/Tracing, Materialitas, Rasio Fraud, Opini LAI, Rekonsiliasi Fiskal/Pajak), 15 Financial Shenanigans, dan skrip bicara saat CFO menolak AJE.',
-    tags: '5 Lab Interaktif · Forensik',
+    title: 'Bab 4 · Game Audit Detective, 5 Simulator & Hadapi Klien',
+    desc: 'Mainkan mini-game Audit Detective (tangkap 6 fraud di KKP asli!), praktikkan 5 simulator (Vouching/Tracing, Materialitas, Rasio, Opini, Pajak), 15 Shenanigans, dan skrip bicara saat CFO menolak AJE.',
+    tags: 'Game + 5 Lab · Forensik',
     icon: FlaskConical,
   },
   {

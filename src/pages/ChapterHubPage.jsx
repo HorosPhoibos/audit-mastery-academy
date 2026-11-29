@@ -7,6 +7,8 @@ import LifecyclePage from './LifecyclePage';
 import TaSurvivalGuidePage from './TaSurvivalGuidePage';
 import AccountProceduresPage from './AccountProceduresPage';
 import WorkpaperVaultPage from './WorkpaperVaultPage';
+import ExcelAuditLab from '../components/labs/ExcelAuditLab';
+import AuditTemplateGenerator from '../components/labs/AuditTemplateGenerator';
 import IndustryPlaybooksPage from './IndustryPlaybooksPage';
 import OtherServicesBig4Page from './OtherServicesBig4Page';
 import LabsHubPage from './LabsHubPage';
@@ -35,15 +37,19 @@ const CHAPTERS = {
   },
   ch2: {
     num: 'Bab 2 dari 5',
-    title: 'Prosedur Audit 18 Akun & Contoh Kertas Kerja (KKP)',
-    goal: 'Pegangan harian di klien: pilih akun yang sedang kamu kerjakan (Kas, Piutang, Pinjaman Bank, Pajak, Konsolidasi, Transfer Pricing), lalu lihat contoh Lead Schedule Excel-nya.',
+    title: 'Prosedur Audit 18 Akun, KKP, Rumus Excel & Generator Surat',
+    goal: 'Pegangan harian di klien: pilih akun yang sedang dikerjakan, buka contoh Lead Schedule Excel, salin rumus Excel wajib auditor, dan buat surat konfirmasi/kesimpulan KKP dalam 1 klik!',
     defaultTab: 'accounts',
     tabs: [
-      { id: 'accounts', label: '2.1 Prosedur 18 Akun (D1.D–D7.TP)' },
-      { id: 'workpapers', label: '2.2 Contoh Excel KKP & Tickmarks' },
+      { id: 'accounts', label: '2.1 Prosedur 18 Akun' },
+      { id: 'workpapers', label: '2.2 Contoh Excel KKP' },
+      { id: 'excel', label: '2.3 Rumus & Shortcut Excel' },
+      { id: 'generator', label: '2.4 Generator Surat & KKP' },
     ],
     render: (t) => {
       if (t === 'workpapers') return <WorkpaperVaultPage />;
+      if (t === 'excel') return <ExcelAuditLab />;
+      if (t === 'generator') return <AuditTemplateGenerator />;
       return <AccountProceduresPage />;
     },
   },
@@ -67,7 +73,7 @@ const CHAPTERS = {
     goal: 'Praktikkan langsung Vouching/Tracing, Materialitas, Rasio Fraud, Pajak Tangguhan, Pohon Opini, 15 Financial Shenanigans, dan skrip menghadapi klien defensif.',
     defaultTab: 'labs',
     tabs: [
-      { id: 'labs', label: '4.1 5 Simulator & Kalkulator Audit' },
+      { id: 'labs', label: '4.1 Game Audit Detective & 5 Simulator' },
       { id: 'forensics', label: '4.2 Fraud, Skandal & Skrip Klien (CC)' },
     ],
     render: (t) => {

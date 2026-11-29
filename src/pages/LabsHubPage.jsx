@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
-import { ArrowLeftRight, Calculator, Activity, Scale, Receipt } from 'lucide-react';
+import { ArrowLeftRight, Calculator, Activity, Scale, Receipt, SearchCode } from 'lucide-react';
 import VouchingTracingLab from '../components/labs/VouchingTracingLab';
 import RiskMaterialityLab from '../components/labs/RiskMaterialityLab';
 import RatioDiagnosticLab from '../components/labs/RatioDiagnosticLab';
 import OpinionDecisionLab from '../components/labs/OpinionDecisionLab';
 import TaxEqualizationLab from '../components/labs/TaxEqualizationLab';
+import AuditDetectiveGame from '../components/labs/AuditDetectiveGame';
 
 const LAB_TABS = [
+  { id: 'detective', label: '★ Game: Audit Detective', sub: 'Tangkap 6 Fraud di KKP!', icon: SearchCode },
   { id: 'vouching', label: '1. Vouching vs Tracing', sub: 'Animasi Arah Uji & Fraud', icon: ArrowLeftRight },
   { id: 'risk', label: '2. Materialitas & Risk', sub: 'SA 320 + AR=IR×CR×DR', icon: Calculator },
   { id: 'ratios', label: '3. Ratio & Fraud Radar', sub: 'Lessambo + Shenanigans', icon: Activity },
@@ -15,7 +17,7 @@ const LAB_TABS = [
 ];
 
 export default function LabsHubPage() {
-  const [activeLab, setActiveLab] = useState('vouching');
+  const [activeLab, setActiveLab] = useState('detective');
 
   return (
     <div style={{ display: 'grid', gap: 20 }}>
@@ -76,6 +78,7 @@ export default function LabsHubPage() {
         })}
       </div>
 
+      {activeLab === 'detective' && <AuditDetectiveGame />}
       {activeLab === 'vouching' && <VouchingTracingLab />}
       {activeLab === 'risk' && <RiskMaterialityLab />}
       {activeLab === 'ratios' && <RatioDiagnosticLab />}
