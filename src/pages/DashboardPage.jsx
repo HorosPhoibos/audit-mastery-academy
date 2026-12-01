@@ -25,9 +25,9 @@ const LEARNING_STEPS = [
   {
     id: 'ch2',
     num: '02',
-    title: 'Bab 2 · Prosedur 18 Akun, KKP, Rumus Excel & Generator Surat',
-    desc: 'Panduan langkah demi langkah 18 akun (Kas, Piutang, Stok, Utang/SURL, Pinjaman Bank, Pajak, Konsolidasi, Transfer Pricing), contoh Excel KKP, 6 rumus Excel audit siap copy, & generator surat konfirmasi!',
-    tags: 'Referensi Harian Klien · 18 Akun + Excel',
+    title: 'Bab 2 · 18 Akun, KKP, Excel, Surat & Schedule PSAK 116/109',
+    desc: 'Panduan 18 akun (Kas, Piutang, Stok, Utang/SURL, Pinjaman Bank, Pajak, Konsolidasi, Transfer Pricing), contoh Excel KKP, rumus Excel, generator surat, plus Schedule Builder PSAK 116 & 109 export .CSV!',
+    tags: '18 Akun + Schedule Builder Excel',
     icon: BookOpenCheck,
   },
   {
@@ -41,17 +41,17 @@ const LEARNING_STEPS = [
   {
     id: 'ch4',
     num: '04',
-    title: 'Bab 4 · Game Audit Detective, 5 Simulator & Hadapi Klien',
-    desc: 'Mainkan mini-game Audit Detective (tangkap 6 fraud di KKP asli!), praktikkan 5 simulator (Vouching/Tracing, Materialitas, Rasio, Opini, Pajak), 15 Shenanigans, dan skrip bicara saat CFO menolak AJE.',
-    tags: 'Game + 5 Lab · Forensik',
+    title: 'Bab 4 · CSV Benford Scanner, Audit Detective, Roleplay CFO & 5 Lab',
+    desc: 'Unggah CSV Full GL (offline!) untuk Benford\'s Law & JET ala EY Helix, mainkan Audit Detective & Roleplay Hadapi CFO Marah, plus 5 kalkulator audit & 15 Financial Shenanigans!',
+    tags: 'ADA CSV · 2 Games · 5 Lab',
     icon: FlaskConical,
   },
   {
     id: 'ch5',
     num: '05',
-    title: 'Bab 5 · Siap Ujian CPA, Indeks SA/PSAK 2024+ & Glosarium',
-    desc: 'Latihan 12 soal gaya CPA & 20 kartu 3D Flashcards, konverter PSAK lama→2024+, jembatan Kieso IFRS, silabus Top-10 Universitas, dan kamus 48+ istilah audit + YouTube/PDF.',
-    tags: 'CPA Ready · Kamus Lengkap',
+    title: 'Bab 5 · Ujian CPA (30 Soal + TBS), Indeks SA/PSAK 2024+ & Glosarium',
+    desc: 'Simulasi ujian CPA 30 soal (mode timer 30 menit!) + Task-Based Simulation isi jurnal AJE langsung + 20 3D Flashcards, jembatan Kieso IFRS, silabus Top-10 Univ, & 48+ glosarium.',
+    tags: '30 Soal CPA · TBS · Kamus',
     icon: Award,
   },
 ];

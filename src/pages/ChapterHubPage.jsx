@@ -9,6 +9,7 @@ import AccountProceduresPage from './AccountProceduresPage';
 import WorkpaperVaultPage from './WorkpaperVaultPage';
 import ExcelAuditLab from '../components/labs/ExcelAuditLab';
 import AuditTemplateGenerator from '../components/labs/AuditTemplateGenerator';
+import PsakScheduleBuilderLab from '../components/labs/PsakScheduleBuilderLab';
 import IndustryPlaybooksPage from './IndustryPlaybooksPage';
 import OtherServicesBig4Page from './OtherServicesBig4Page';
 import LabsHubPage from './LabsHubPage';
@@ -45,11 +46,13 @@ const CHAPTERS = {
       { id: 'workpapers', label: '2.2 Contoh Excel KKP' },
       { id: 'excel', label: '2.3 Rumus & Shortcut Excel' },
       { id: 'generator', label: '2.4 Generator Surat & KKP' },
+      { id: 'schedules', label: '2.5 Schedule PSAK 116 & 109 (+CSV)' },
     ],
     render: (t) => {
       if (t === 'workpapers') return <WorkpaperVaultPage />;
       if (t === 'excel') return <ExcelAuditLab />;
       if (t === 'generator') return <AuditTemplateGenerator />;
+      if (t === 'schedules') return <PsakScheduleBuilderLab />;
       return <AccountProceduresPage />;
     },
   },
@@ -73,8 +76,8 @@ const CHAPTERS = {
     goal: 'Praktikkan langsung Vouching/Tracing, Materialitas, Rasio Fraud, Pajak Tangguhan, Pohon Opini, 15 Financial Shenanigans, dan skrip menghadapi klien defensif.',
     defaultTab: 'labs',
     tabs: [
-      { id: 'labs', label: '4.1 Game Audit Detective & 5 Simulator' },
-      { id: 'forensics', label: '4.2 Fraud, Skandal & Skrip Klien (CC)' },
+      { id: 'labs', label: '4.1 CSV Benford, Game Detective & 5 Lab' },
+      { id: 'forensics', label: '4.2 Fraud, Skandal & Roleplay CFO' },
     ],
     render: (t) => {
       if (t === 'forensics') return <ForensicsPage />;
@@ -87,7 +90,7 @@ const CHAPTERS = {
     goal: 'Uji kesiapanmu lewat kuis CPA & 3D Flashcards, cek referensi lengkap SA/SAK/Kieso IFRS, silabus Top-10 Universitas, dan glosarium 48+ istilah.',
     defaultTab: 'drills',
     tabs: [
-      { id: 'drills', label: '5.1 Kuis CPA & 3D Flashcards' },
+      { id: 'drills', label: '5.1 Ujian CPA (30 Soal), TBS & Flashcards' },
       { id: 'standards', label: '5.2 Indeks SA, PSAK 2024+ & Kieso' },
       { id: 'syllabus', label: '5.3 Silabus Top-10 Univ & Roadmap' },
       { id: 'glossary', label: '5.4 Glosarium 48+ & YouTube/PDF' },

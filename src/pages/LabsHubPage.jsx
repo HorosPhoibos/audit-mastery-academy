@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
-import { ArrowLeftRight, Calculator, Activity, Scale, Receipt, SearchCode } from 'lucide-react';
+import { ArrowLeftRight, Calculator, Activity, Scale, Receipt, SearchCode, BarChart3 } from 'lucide-react';
 import VouchingTracingLab from '../components/labs/VouchingTracingLab';
 import RiskMaterialityLab from '../components/labs/RiskMaterialityLab';
 import RatioDiagnosticLab from '../components/labs/RatioDiagnosticLab';
 import OpinionDecisionLab from '../components/labs/OpinionDecisionLab';
 import TaxEqualizationLab from '../components/labs/TaxEqualizationLab';
 import AuditDetectiveGame from '../components/labs/AuditDetectiveGame';
+import AuditDataAnalyticsLab from '../components/labs/AuditDataAnalyticsLab';
 
 const LAB_TABS = [
+  { id: 'ada', label: '★ CSV GL Scanner & Benford', sub: 'Ala EY Helix · 100% Offline!', icon: BarChart3 },
   { id: 'detective', label: '★ Game: Audit Detective', sub: 'Tangkap 6 Fraud di KKP!', icon: SearchCode },
   { id: 'vouching', label: '1. Vouching vs Tracing', sub: 'Animasi Arah Uji & Fraud', icon: ArrowLeftRight },
   { id: 'risk', label: '2. Materialitas & Risk', sub: 'SA 320 + AR=IR×CR×DR', icon: Calculator },
@@ -17,7 +19,7 @@ const LAB_TABS = [
 ];
 
 export default function LabsHubPage() {
-  const [activeLab, setActiveLab] = useState('detective');
+  const [activeLab, setActiveLab] = useState('ada');
 
   return (
     <div style={{ display: 'grid', gap: 20 }}>
@@ -78,6 +80,7 @@ export default function LabsHubPage() {
         })}
       </div>
 
+      {activeLab === 'ada' && <AuditDataAnalyticsLab />}
       {activeLab === 'detective' && <AuditDetectiveGame />}
       {activeLab === 'vouching' && <VouchingTracingLab />}
       {activeLab === 'risk' && <RiskMaterialityLab />}

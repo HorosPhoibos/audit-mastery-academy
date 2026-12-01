@@ -28,7 +28,7 @@ export const NAV_GROUPS = [
       { id: 'ch1', label: 'Bab 1 · Dasar & Kasus Nyata', icon: Compass, badge: 'Mulai' },
       { id: 'ch2', label: 'Bab 2 · Prosedur Akun & KKP', icon: BookOpenCheck, badge: '18 Akun' },
       { id: 'ch3', label: 'Bab 3 · Industri & Jasa Lain', icon: Building2, badge: '12 Ind.' },
-      { id: 'ch4', label: 'Bab 4 · Game, Lab & Fraud', icon: FlaskConical, badge: '6 Lab' },
+      { id: 'ch4', label: 'Bab 4 · ADA, Game & Fraud', icon: FlaskConical, badge: '7 Lab' },
       { id: 'ch5', label: 'Bab 5 · Siap CPA & Pustaka', icon: Award, badge: 'CPA' },
     ],
   },

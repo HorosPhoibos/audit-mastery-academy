@@ -161,7 +161,7 @@ export default function ProgressDrawer() {
             <div className="card" style={{ padding: '10px 12px' }}>
               <div style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 600 }}>Skor Terbaik CPA Quiz</div>
               <div className="num" style={{ fontSize: 20, fontWeight: 800, color: 'var(--accent-cobalt)' }}>
-                {quizBest} / 12
+                {quizBest} / 30
               </div>
             </div>
             <div className="card" style={{ padding: '10px 12px' }}>

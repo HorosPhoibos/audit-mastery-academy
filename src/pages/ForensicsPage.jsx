@@ -17,16 +17,18 @@ import {
   CRUCIAL_CONVERSATIONS_AUDIT,
 } from '../data/forensicsData';
 import MasterySignOff from '../components/ui/MasterySignOff';
+import CrucialRoleplayLab from '../components/labs/CrucialRoleplayLab';
 
 const TABS = [
+  { id: 'roleplay', label: '★ Roleplay: Hadapi CFO Marah!', icon: MessageCircle, masteryId: 'forensic-crucial' },
   { id: 'shenanigans', label: '1. Financial Shenanigans (Schilit)', icon: Flame, masteryId: 'forensic-shenanigans' },
   { id: 'scandals', label: '2. Skandal & Forensic Kit (Lessambo)', icon: SearchCode, masteryId: 'forensic-scandals' },
   { id: 'legal', label: '3. Legal Liability & Defense', icon: Gavel, masteryId: 'forensic-legal' },
-  { id: 'crucial', label: '4. Crucial Conversations (Skrip Klien)', icon: MessageCircle, masteryId: 'forensic-crucial' },
+  { id: 'crucial', label: '4. 5 Skrip Crucial Conversations', icon: MessageCircle, masteryId: 'forensic-crucial' },
 ];
 
 export default function ForensicsPage() {
-  const [tab, setTab] = useState('shenanigans');
+  const [tab, setTab] = useState('roleplay');
   const [scriptIdx, setScriptIdx] = useState(0);
 
   const activeTabObj = TABS.find((t) => t.id === tab) || TABS[0];
@@ -66,6 +68,9 @@ export default function ForensicsPage() {
           );
         })}
       </div>
+
+      {/* TAB 0: INTERACTIVE ROLEPLAY GAME */}
+      {tab === 'roleplay' && <CrucialRoleplayLab />}
 
       {/* TAB 1: FINANCIAL SHENANIGANS */}
       {tab === 'shenanigans' && (
